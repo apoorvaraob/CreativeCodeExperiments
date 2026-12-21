@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Genuary — Creative Code Experiments</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="../stylesheets/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.1.9/lib/p5.js"></script>
+    <script src="../javascripts/one-line.js"></script>
+  </head>
+  <body>
+    <nav class="top-nav">
+      <a href="../index.html" class="wordmark">Creative Code Experiments</a>
+      <div class="top-nav-links">
+        <a href="../index.html">Index</a>
+      </div>
+    </nav>
+
+    <header class="intro">
+      <p class="eyebrow">Ongoing series</p>
+      <h1>Genuary</h1>
+      <p class="piece-desc">
+        Daily prompts from <a href="https://genuary.art" target="_blank" rel="noopener">genuary.art</a>,
+        explored one piece at a time.
+      </p>
+    </header>
+
+    <main class="work-grid">
+      <a class="work-tile" href="day-20.html">
+        <div class="work-thumb" id="thumb-day20"></div>
+        <div class="work-caption">
+          <div class="work-caption-top">
+            <span class="work-index">Day 20</span>
+            <span class="work-title">One Line</span>
+          </div>
+          <span class="work-medium">Harmonograph</span>
+        </div>
+      </a>
+    </main>
+
+    <nav class="pagination">
+      <a href="../works/rose-curve.html">← Dark Rose Polar Curves</a>
+      <a href="../index.html">Index</a>
+    </nav>
+
+    <footer class="site-footer">
+      <p>Fun with JavaScript, p5.js, and whatever else sparks an idea.</p>
+    </footer>
+
+    <script>
+      new p5(one_line_sketch, 'thumb-day20');
+    </script>
+  </body>
+</html>

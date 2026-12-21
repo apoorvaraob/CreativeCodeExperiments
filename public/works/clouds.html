@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Perlin Noise Clouds — Creative Code Experiments</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="../stylesheets/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.1.9/lib/p5.js"></script>
+    <script src="../javascripts/perlin-noise.js"></script>
+  </head>
+  <body>
+    <nav class="top-nav">
+      <a href="../index.html" class="wordmark">Creative Code Experiments</a>
+      <div class="top-nav-links">
+        <a href="../index.html">Index</a>
+      </div>
+    </nav>
+
+    <main class="piece">
+      <p class="eyebrow">01 — Procedural</p>
+      <h1>Perlin Noise Clouds</h1>
+      <div class="canvas-frame" id="perlin-noise"></div>
+      <p class="piece-desc">
+        A soft blob drifting across the sky, its edges shaped by Perlin noise and softened with a blur.
+      </p>
+    </main>
+
+    <nav class="pagination">
+      <a href="../index.html">← Index</a>
+      <a href="parsley.html">Recursive Parsley →</a>
+    </nav>
+
+    <footer class="site-footer">
+      <p>Fun with JavaScript, p5.js, and whatever else sparks an idea.</p>
+    </footer>
+
+    <script>
+      new p5(perlin_sketch, 'perlin-noise');
+    </script>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dark Rose Polar Curves — Creative Code Experiments</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="../stylesheets/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.1.9/lib/p5.js"></script>
+    <script src="../javascripts/rose-curve.js"></script>
+  </head>
+  <body>
+    <nav class="top-nav">
+      <a href="../index.html" class="wordmark">Creative Code Experiments</a>
+      <div class="top-nav-links">
+        <a href="../index.html">Index</a>
+      </div>
+    </nav>
+
+    <main class="piece">
+      <p class="eyebrow">03 — Parametric</p>
+      <h1>Dark Rose Polar Curves</h1>
+      <div class="canvas-frame" id="rose-curve"></div>
+      <p class="piece-desc">
+        Layered polar roses, r = sin(n&theta;), in shades of dark pink, slowly rotating and morphing
+        petal count.
+      </p>
+    </main>
+
+    <nav class="pagination">
+      <a href="parsley.html">← Recursive Parsley</a>
+      <a href="../genuary/index.html">Genuary →</a>
+    </nav>
+
+    <footer class="site-footer">
+      <p>Fun with JavaScript, p5.js, and whatever else sparks an idea.</p>
+    </footer>
+
+    <script>
+      new p5(rose_sketch, 'rose-curve');
+    </script>
+  </body>
+</html>
