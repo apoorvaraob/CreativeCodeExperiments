@@ -7,6 +7,20 @@
   --thumb-bg: #15101a;
   --mat: #ffffff;
   --frame-shadow: 0 24px 48px -24px rgba(23, 18, 23, 0.3), 0 2px 8px rgba(23, 18, 23, 0.06);
+  --gilt:
+    repeating-linear-gradient(45deg, rgba(255, 250, 220, 0.22) 0 2px, transparent 2px 8px),
+    repeating-linear-gradient(-45deg, rgba(90, 60, 6, 0.18) 0 2px, transparent 2px 8px),
+    linear-gradient(135deg, #6e4a0a 0%, #f6d365 16%, #b8860b 30%, #fff3b0 44%, #a67c00 58%, #f2c14e 72%, #5a3d06 100%);
+  --rosette: radial-gradient(
+    circle,
+    #fffbe0 0 4px,
+    #c9971c 5px 9px,
+    #fff1a8 10px 12px,
+    #8a6212 13px 16px,
+    #f6d365 17px 21px,
+    #5a3d06 22px 23px,
+    transparent 24px
+  );
 }
 
 * {
@@ -149,6 +163,33 @@ a {
   transform: translateY(-2px);
 }
 
+.work-thumb.gilded {
+  padding: 16px;
+  border: none;
+  background: var(--gilt);
+  box-shadow:
+    inset 0 0 0 2px #3d2a05,
+    inset 0 0 0 4px #f9e08b,
+    inset 0 0 0 6px #8a6212,
+    inset 0 0 0 8px #e2b33c,
+    0 0 0 2px #3d2a05,
+    var(--frame-shadow);
+}
+
+.work-tile:hover .work-thumb.gilded {
+  box-shadow:
+    inset 0 0 0 2px #3d2a05,
+    inset 0 0 0 4px #f9e08b,
+    inset 0 0 0 6px #8a6212,
+    inset 0 0 0 8px #e2b33c,
+    0 0 0 2px #3d2a05,
+    0 32px 56px -24px rgba(23, 18, 23, 0.45);
+}
+
+.work-thumb.gilded .work-thumb-inner {
+  box-shadow: 0 0 0 2px #3d2a05;
+}
+
 .work-caption {
   margin-top: 0.85rem;
 }
@@ -217,7 +258,75 @@ a {
 .canvas-frame canvas {
   display: block;
   max-width: 100%;
-  height: auto;
+  height: auto !important;
+}
+
+/* deliberately gaudy gold frame */
+
+.gilded-frame {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 3rem 0 2.5rem;
+  padding: 38px;
+  border-radius: 4px;
+  background: var(--gilt);
+  box-shadow:
+    inset 0 0 0 2px #3d2a05,
+    inset 0 0 0 6px #f9e08b,
+    inset 0 0 0 9px #8a6212,
+    inset 0 0 0 13px #e2b33c,
+    inset 0 0 0 15px #5a3d06,
+    0 0 0 3px #3d2a05,
+    0 0 0 8px #e8c04a,
+    0 0 0 11px #6e4a0a,
+    0 36px 60px -24px rgba(0, 0, 0, 0.55);
+}
+
+.gilded-frame::before {
+  content: '';
+  position: absolute;
+  inset: -16px;
+  pointer-events: none;
+  background:
+    var(--rosette) left top / 52px 52px no-repeat,
+    var(--rosette) right top / 52px 52px no-repeat,
+    var(--rosette) left bottom / 52px 52px no-repeat,
+    var(--rosette) right bottom / 52px 52px no-repeat;
+}
+
+.gilded-frame::after {
+  content: '';
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  transform: translateX(-50%) rotate(45deg);
+  border: 2px solid #3d2a05;
+  background:
+    radial-gradient(circle at 38% 38%, #ffd1dc 0 2px, #e0115f 7px, #7a0030 13px, transparent 14px),
+    linear-gradient(135deg, #fff3b0, #b8860b 45%, #f6d365 60%, #5a3d06);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.gilded-frame-inner {
+  padding: 9px;
+  background: radial-gradient(circle, #fff6c8 0 1.5px, #d4a52a 2.5px 3.5px, #5a3d06 4.5px) 0 0 / 9px 9px;
+  box-shadow: 0 0 0 2px #3d2a05, 0 0 0 4px #f2c14e;
+  line-height: 0;
+}
+
+.gilded-frame-inner canvas {
+  display: block;
+  max-width: 100%;
+  height: auto !important;
+}
+
+@media (max-width: 640px) {
+  .gilded-frame {
+    padding: 22px;
+  }
 }
 
 .piece-desc {
