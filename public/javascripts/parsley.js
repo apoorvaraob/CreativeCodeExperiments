@@ -10,6 +10,7 @@
 
 let parsley_sketch = function(p) {
 let theta;
+let trunkColor, tipColor;
 
 p.preload = function(){
 }
@@ -18,28 +19,27 @@ p.setup = function(){
   //p.createCanvas(p.displayWidth, p.displayHeight);
   p.createCanvas(800,500)
   p.frameRate(10);
+  trunkColor = p.color('#3B0A20');
+  tipColor = p.color('#FF8FC7');
 }
 
 p.draw = function(){
-  //background('#654321'); // brown
-  p.background('#87ceeb '); // sky blue
-  
+  p.background('#170f18');
+
   // Convert it to an animation
   theta = p.map(p.random(p.width/3),0,p.width,0,p.PI/2);
 
   // Start the tree from the bottom of the screen
   p.translate(p.width/2, p.height);
-  p.stroke('#155E18');
   p.branch(120);
 }
 
 p.branch = function(len) {
   // Each branch will be 2/3rds the size of the previous one
 
-  //float sw = map(len,2,120,1,10);
-  //strokeWeight(sw);
-  p.strokeWeight(2);
-      
+  p.strokeWeight(p.map(len, 2, 120, 1, 4));
+  p.stroke(p.lerpColor(trunkColor, tipColor, p.map(len, 120, 2, 0, 1)));
+
   p.line(0, 0, 0, -len);
   // Move to the end of that line
   p.translate(0, -len);

@@ -12,7 +12,7 @@ let rose_sketch = function(p) {
   }
 
   p.draw = function() {
-    p.background('#140007');
+    p.background('#170f18');
     p.translate(p.width / 2, p.height / 2);
 
     const maxRadius = p.width * 0.42;
