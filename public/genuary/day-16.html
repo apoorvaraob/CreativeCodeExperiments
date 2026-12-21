@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Day 16 — Order and Disorder — Genuary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="../stylesheets/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.1.9/lib/p5.js"></script>
+    <script src="../javascripts/genuary/day-16.js"></script>
+  </head>
+  <body>
+    <nav class="top-nav">
+      <a href="../index.html" class="wordmark">Creative Code Experiments</a>
+      <div class="top-nav-links">
+        <a href="index.html">Genuary</a>
+        <a href="../index.html">Index</a>
+      </div>
+    </nav>
+
+    <main class="piece">
+      <p class="eyebrow">Genuary — Day 16</p>
+      <h1>Order and Disorder</h1>
+      <p class="piece-medium">p5.js, real-time generative animation, 800 × 600 px</p>
+      <div class="canvas-frame"><div class="canvas-frame-inner" id="day-16"></div></div>
+      <p class="piece-desc">
+        A grid of 768 short strokes, each with a fixed place and a fixed direction. Where order holds, they line up like type on a page.
+      </p>
+      <p class="piece-desc">
+        A slow wave moves across the field, and wherever it passes the strokes loosen. They drift from their places, turn at random and grow hotter in color, then fall back into line as the wave moves on. Order and disorder are not two separate states here but one value, rising and falling across the surface.
+      </p>
+    </main>
+
+    <nav class="pagination">
+      <a href="day-15.html">← Day 15</a>
+      <a href="day-17.html">Day 17 →</a>
+    </nav>
+
+    <footer class="site-footer">
+      <p>Prompt from <a href="https://genuary.art" target="_blank" rel="noopener">genuary.art</a>.</p>
+    </footer>
+
+    <script>
+      new p5(genuary_day16, 'day-16');
+    </script>
+  </body>
+</html>

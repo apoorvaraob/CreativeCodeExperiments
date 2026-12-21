@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Day 18 — Unexpected Path — Genuary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="../stylesheets/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.1.9/lib/p5.js"></script>
+    <script src="../javascripts/genuary/day-18.js"></script>
+  </head>
+  <body>
+    <nav class="top-nav">
+      <a href="../index.html" class="wordmark">Creative Code Experiments</a>
+      <div class="top-nav-links">
+        <a href="index.html">Genuary</a>
+        <a href="../index.html">Index</a>
+      </div>
+    </nav>
+
+    <main class="piece">
+      <p class="eyebrow">Genuary — Day 18</p>
+      <h1>Unexpected Path</h1>
+      <p class="piece-medium">p5.js, real-time generative animation, 800 × 600 px</p>
+      <div class="canvas-frame"><div class="canvas-frame-inner" id="day-18"></div></div>
+      <p class="piece-desc">
+        Each square of the grid holds one of two tiles, each a pair of quarter circles. However the tiles fall, the arcs always join into continuous paths. They are known as Truchet tiles, after Sébastien Truchet, who studied tile patterns in 1704.
+      </p>
+      <p class="piece-desc">
+        Three travelers follow these paths, trailing light. Meanwhile the grid keeps changing under them, as tiles flip a quarter turn. Each flip reroutes a path, so a traveler on a steady course may suddenly loop back, cross its own trail or set off somewhere new. Tiles that have just flipped glow for a moment.
+      </p>
+    </main>
+
+    <nav class="pagination">
+      <a href="day-17.html">← Day 17</a>
+      <a href="day-19.html">Day 19 →</a>
+    </nav>
+
+    <footer class="site-footer">
+      <p>Prompt from <a href="https://genuary.art" target="_blank" rel="noopener">genuary.art</a>.</p>
+    </footer>
+
+    <script>
+      new p5(genuary_day18, 'day-18');
+    </script>
+  </body>
+</html>

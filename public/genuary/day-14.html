@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Day 14 — Everything Fits Perfectly — Genuary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="../stylesheets/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.1.9/lib/p5.js"></script>
+    <script src="../javascripts/genuary/day-14.js"></script>
+  </head>
+  <body>
+    <nav class="top-nav">
+      <a href="../index.html" class="wordmark">Creative Code Experiments</a>
+      <div class="top-nav-links">
+        <a href="index.html">Genuary</a>
+        <a href="../index.html">Index</a>
+      </div>
+    </nav>
+
+    <main class="piece">
+      <p class="eyebrow">Genuary — Day 14</p>
+      <h1>Everything Fits Perfectly</h1>
+      <p class="piece-medium">p5.js, real-time generative animation, 800 × 600 px</p>
+      <div class="canvas-frame"><div class="canvas-frame-inner" id="day-14"></div></div>
+      <p class="piece-desc">
+        The canvas is cut again and again, always splitting the largest piece, until eighteen rectangles remain. The pieces are then scattered, turned and flown back into place one at a time.
+      </p>
+      <p class="piece-desc">
+        Because every piece comes from the same cuts, the fit is exact. Once the last piece lands, the seams close completely, leaving one unbroken field of color for a moment. Then it breaks apart, and a new division begins.
+      </p>
+    </main>
+
+    <nav class="pagination">
+      <a href="day-13.html">← Day 13</a>
+      <a href="day-15.html">Day 15 →</a>
+    </nav>
+
+    <footer class="site-footer">
+      <p>Prompt from <a href="https://genuary.art" target="_blank" rel="noopener">genuary.art</a>.</p>
+    </footer>
+
+    <script>
+      new p5(genuary_day14, 'day-14');
+    </script>
+  </body>
+</html>
