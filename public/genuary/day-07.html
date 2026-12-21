@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Day 7 — Boolean Algebra — Genuary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="../stylesheets/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.1.9/lib/p5.js"></script>
+    <script src="../javascripts/genuary/day-07.js"></script>
+  </head>
+  <body>
+    <nav class="top-nav">
+      <a href="../index.html" class="wordmark">Creative Code Experiments</a>
+      <div class="top-nav-links">
+        <a href="index.html">Genuary</a>
+        <a href="../index.html">Index</a>
+      </div>
+    </nav>
+
+    <main class="piece">
+      <p class="eyebrow">Genuary — Day 7</p>
+      <h1>Boolean Algebra</h1>
+      <p class="piece-medium">p5.js, real-time generative animation, 800 × 600 px</p>
+      <div class="canvas-frame"><div class="canvas-frame-inner" id="day-07"></div></div>
+      <p class="piece-desc">
+        Three systems move across this canvas: two sets of concentric rings orbiting one another, and a field of slowly turning bars. Each pixel is colored by exclusive or (XOR), lit only where an odd number of shapes overlap it.
+      </p>
+      <p class="piece-desc">
+        It is the simplest piece of Boolean logic, but applied to overlapping geometry it produces dense, shimmering moiré that none of the shapes contains on its own.
+      </p>
+    </main>
+
+    <nav class="pagination">
+      <a href="day-06.html">← Day 6</a>
+      <a href="day-08.html">Day 8 →</a>
+    </nav>
+
+    <footer class="site-footer">
+      <p>Prompt from <a href="https://genuary.art" target="_blank" rel="noopener">genuary.art</a>.</p>
+    </footer>
+
+    <script>
+      new p5(genuary_day07, 'day-07');
+    </script>
+  </body>
+</html>

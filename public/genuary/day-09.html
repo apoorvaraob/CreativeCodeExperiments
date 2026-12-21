@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Day 9 — Crazy Automaton — Genuary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="../stylesheets/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.1.9/lib/p5.js"></script>
+    <script src="../javascripts/genuary/day-09.js"></script>
+  </head>
+  <body>
+    <nav class="top-nav">
+      <a href="../index.html" class="wordmark">Creative Code Experiments</a>
+      <div class="top-nav-links">
+        <a href="index.html">Genuary</a>
+        <a href="../index.html">Index</a>
+      </div>
+    </nav>
+
+    <main class="piece">
+      <p class="eyebrow">Genuary — Day 9</p>
+      <h1>Crazy Automaton</h1>
+      <p class="piece-medium">p5.js, real-time generative animation, 800 × 600 px</p>
+      <div class="canvas-frame"><div class="canvas-frame-inner" id="day-09"></div></div>
+      <p class="piece-desc">
+        A cyclic cellular automaton. Each cell of a 200 by 150 grid holds one of four states, and advances to the next whenever at least three of its eight neighbors are already there. The rule is local and almost trivial, yet from random noise the grid organizes itself into rotating spirals that consume one another until a few survivors cover the field.
+      </p>
+      <p class="piece-desc">
+        Cells that have just changed are drawn brighter, so the wavefronts glow. Click the canvas to begin again from fresh noise.
+      </p>
+    </main>
+
+    <nav class="pagination">
+      <a href="day-08.html">← Day 8</a>
+      <a href="day-10.html">Day 10 →</a>
+    </nav>
+
+    <footer class="site-footer">
+      <p>Prompt from <a href="https://genuary.art" target="_blank" rel="noopener">genuary.art</a>.</p>
+    </footer>
+
+    <script>
+      new p5(genuary_day09, 'day-09');
+    </script>
+  </body>
+</html>
