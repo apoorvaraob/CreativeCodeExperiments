@@ -329,6 +329,13 @@ a {
   }
 }
 
+.piece-medium {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
 .piece-desc {
   max-width: 60ch;
   color: var(--text-muted);
