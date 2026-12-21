@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Day 28 — No Libraries, Only HTML — Genuary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="../stylesheets/style.css" />
+    <link rel="stylesheet" href="../stylesheets/day-28.css" />
+  </head>
+  <body>
+    <nav class="top-nav">
+      <a href="../index.html" class="wordmark">Creative Code Experiments</a>
+      <div class="top-nav-links">
+        <a href="index.html">Genuary</a>
+        <a href="../index.html">Index</a>
+      </div>
+    </nav>
+
+    <main class="piece">
+      <p class="eyebrow">Genuary — Day 28</p>
+      <h1>No Libraries, Only HTML</h1>
+      <p class="piece-medium">HTML and CSS, no JavaScript, 4 : 3</p>
+      <div class="canvas-frame"><div class="canvas-frame-inner"><div class="html-piece-box">
+        <div class="html-piece" aria-label="Grid of squares morphing into circles in a ripple">
+          <i style="--d:14"></i><i style="--d:12"></i><i style="--d:11"></i><i style="--d:9"></i><i style="--d:9"></i><i style="--d:8"></i><i style="--d:8"></i><i style="--d:9"></i><i style="--d:9"></i><i style="--d:11"></i><i style="--d:12"></i><i style="--d:14"></i>
+          <i style="--d:13"></i><i style="--d:11"></i><i style="--d:9"></i><i style="--d:8"></i><i style="--d:7"></i><i style="--d:6"></i><i style="--d:6"></i><i style="--d:7"></i><i style="--d:8"></i><i style="--d:9"></i><i style="--d:11"></i><i style="--d:13"></i>
+          <i style="--d:12"></i><i style="--d:10"></i><i style="--d:8"></i><i style="--d:6"></i><i style="--d:5"></i><i style="--d:4"></i><i style="--d:4"></i><i style="--d:5"></i><i style="--d:6"></i><i style="--d:8"></i><i style="--d:10"></i><i style="--d:12"></i>
+          <i style="--d:11"></i><i style="--d:9"></i><i style="--d:7"></i><i style="--d:5"></i><i style="--d:4"></i><i style="--d:2"></i><i style="--d:2"></i><i style="--d:4"></i><i style="--d:5"></i><i style="--d:7"></i><i style="--d:9"></i><i style="--d:11"></i>
+          <i style="--d:11"></i><i style="--d:9"></i><i style="--d:7"></i><i style="--d:5"></i><i style="--d:3"></i><i style="--d:1"></i><i style="--d:1"></i><i style="--d:3"></i><i style="--d:5"></i><i style="--d:7"></i><i style="--d:9"></i><i style="--d:11"></i>
+          <i style="--d:11"></i><i style="--d:9"></i><i style="--d:7"></i><i style="--d:5"></i><i style="--d:4"></i><i style="--d:2"></i><i style="--d:2"></i><i style="--d:4"></i><i style="--d:5"></i><i style="--d:7"></i><i style="--d:9"></i><i style="--d:11"></i>
+          <i style="--d:12"></i><i style="--d:10"></i><i style="--d:8"></i><i style="--d:6"></i><i style="--d:5"></i><i style="--d:4"></i><i style="--d:4"></i><i style="--d:5"></i><i style="--d:6"></i><i style="--d:8"></i><i style="--d:10"></i><i style="--d:12"></i>
+          <i style="--d:13"></i><i style="--d:11"></i><i style="--d:9"></i><i style="--d:8"></i><i style="--d:7"></i><i style="--d:6"></i><i style="--d:6"></i><i style="--d:7"></i><i style="--d:8"></i><i style="--d:9"></i><i style="--d:11"></i><i style="--d:13"></i>
+          <i style="--d:14"></i><i style="--d:12"></i><i style="--d:11"></i><i style="--d:9"></i><i style="--d:9"></i><i style="--d:8"></i><i style="--d:8"></i><i style="--d:9"></i><i style="--d:9"></i><i style="--d:11"></i><i style="--d:12"></i><i style="--d:14"></i>
+        </div>
+      </div></div></div>
+      <p class="piece-desc">
+        This piece uses no p5.js and no JavaScript at all. It is 108 empty <code>&lt;i&gt;</code> elements laid out in a CSS grid and animated by a single CSS keyframe rule.
+      </p>
+      <p class="piece-desc">
+        Each element turns, grows and changes from a small dark circle into a large pale square and back again. All of them share one animation, but each starts at a different point in it, set by its distance from the centre, so a ripple runs outward across the grid forever. If your device asks for reduced motion, the grid holds still.
+      </p>
+    </main>
+
+    <nav class="pagination">
+      <a href="day-27.html">← Day 27</a>
+      <a href="day-29.html">Day 29 →</a>
+    </nav>
+
+    <footer class="site-footer">
+      <p>Prompt from <a href="https://genuary.art" target="_blank" rel="noopener">genuary.art</a>.</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Day 22 — Pen Plotter Ready — Genuary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="../stylesheets/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.1.9/lib/p5.js"></script>
+    <script src="../javascripts/genuary/day-22.js"></script>
+  </head>
+  <body>
+    <nav class="top-nav">
+      <a href="../index.html" class="wordmark">Creative Code Experiments</a>
+      <div class="top-nav-links">
+        <a href="index.html">Genuary</a>
+        <a href="../index.html">Index</a>
+      </div>
+    </nav>
+
+    <main class="piece">
+      <p class="eyebrow">Genuary — Day 22</p>
+      <h1>Pen Plotter Ready</h1>
+      <p class="piece-medium">p5.js, polylines for pen plotting, 800 × 600 px</p>
+      <div class="canvas-frame"><div class="canvas-frame-inner" id="day-22"></div></div>
+      <p class="piece-desc">
+        A pen plotter draws with a real pen moved by motors, so it can only follow lines. It cannot fill, shade or blend. Every mark in this drawing is therefore a single polyline: the lines of a flow field, spaced so that none comes closer than seven pixels to another.
+      </p>
+      <p class="piece-desc">
+        The lines are ordered so the pen travels as little as possible between them, and the screen plots them one stroke at a time, with a small ring marking the pen. Each drawing uses a new field. On this page, press S to download the current drawing as an SVG file, ready for a plotter.
+      </p>
+    </main>
+
+    <nav class="pagination">
+      <a href="day-21.html">← Day 21</a>
+      <a href="day-23.html">Day 23 →</a>
+    </nav>
+
+    <footer class="site-footer">
+      <p>Prompt from <a href="https://genuary.art" target="_blank" rel="noopener">genuary.art</a>.</p>
+    </footer>
+
+    <script>
+      new p5(genuary_day22, 'day-22');
+    </script>
+  </body>
+</html>

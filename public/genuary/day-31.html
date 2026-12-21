@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Day 31 — GLSL Day — Genuary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="../stylesheets/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.1.9/lib/p5.js"></script>
+    <script src="../javascripts/genuary/day-31.js"></script>
+  </head>
+  <body>
+    <nav class="top-nav">
+      <a href="../index.html" class="wordmark">Creative Code Experiments</a>
+      <div class="top-nav-links">
+        <a href="index.html">Genuary</a>
+        <a href="../index.html">Index</a>
+      </div>
+    </nav>
+
+    <main class="piece">
+      <p class="eyebrow">Genuary — Day 31</p>
+      <h1>GLSL Day</h1>
+      <p class="piece-medium">p5.js and a GLSL fragment shader, 800 × 600 px</p>
+      <div class="canvas-frame"><div class="canvas-frame-inner" id="day-31"></div></div>
+      <p class="piece-desc">
+        Every pixel of this piece is calculated separately, in parallel, on the graphics card, by a small program written in GLSL, the shading language of WebGL. Nothing is drawn in the usual sense. On every frame, the shader is simply asked what color each point should be.
+      </p>
+      <p class="piece-desc">
+        Its answer begins with fractal noise, which is then warped through itself twice, a technique called domain warping, until it flows like ink in water. The result is mapped onto the series palette and crossed by a five-petal rose, the motif that has run through this collection, its outline bent by the noise.
+      </p>
+    </main>
+
+    <nav class="pagination">
+      <a href="day-30.html">← Day 30</a>
+      <a href="index.html">Genuary →</a>
+    </nav>
+
+    <footer class="site-footer">
+      <p>Prompt from <a href="https://genuary.art" target="_blank" rel="noopener">genuary.art</a>.</p>
+    </footer>
+
+    <script>
+      new p5(genuary_day31, 'day-31');
+    </script>
+  </body>
+</html>

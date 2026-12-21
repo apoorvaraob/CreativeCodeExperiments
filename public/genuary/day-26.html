@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Day 26 — Recursive Grids — Genuary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="../stylesheets/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.1.9/lib/p5.js"></script>
+    <script src="../javascripts/genuary/day-26.js"></script>
+  </head>
+  <body>
+    <nav class="top-nav">
+      <a href="../index.html" class="wordmark">Creative Code Experiments</a>
+      <div class="top-nav-links">
+        <a href="index.html">Genuary</a>
+        <a href="../index.html">Index</a>
+      </div>
+    </nav>
+
+    <main class="piece">
+      <p class="eyebrow">Genuary — Day 26</p>
+      <h1>Recursive Grids</h1>
+      <p class="piece-medium">p5.js, real-time generative animation, 800 × 600 px</p>
+      <div class="canvas-frame"><div class="canvas-frame-inner" id="day-26"></div></div>
+      <p class="piece-desc">
+        A grid of twelve squares in which any square may hold a grid of its own, two by two or three by three, and so on, up to four levels deep.
+      </p>
+      <p class="piece-desc">
+        A slowly drifting noise field decides where the grid divides and how finely, so regions of dense detail open and close across the surface. Each square that is not divided holds one small mark (a disc, a ring, a quarter circle, a line or a dot), chosen from its position, so the same square always receives the same mark.
+      </p>
+    </main>
+
+    <nav class="pagination">
+      <a href="day-25.html">← Day 25</a>
+      <a href="day-27.html">Day 27 →</a>
+    </nav>
+
+    <footer class="site-footer">
+      <p>Prompt from <a href="https://genuary.art" target="_blank" rel="noopener">genuary.art</a>.</p>
+    </footer>
+
+    <script>
+      new p5(genuary_day26, 'day-26');
+    </script>
+  </body>
+</html>
