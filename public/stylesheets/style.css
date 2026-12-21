@@ -5,6 +5,8 @@
   --line: rgba(23, 18, 23, 0.12);
   --accent: #a32156;
   --thumb-bg: #15101a;
+  --mat: #ffffff;
+  --frame-shadow: 0 24px 48px -24px rgba(23, 18, 23, 0.3), 0 2px 8px rgba(23, 18, 23, 0.06);
 }
 
 * {
@@ -118,15 +120,23 @@ a {
 }
 
 .work-thumb {
-  position: relative;
   aspect-ratio: 4 / 3;
-  overflow: hidden;
+  padding: 10px;
   border: 1px solid var(--line);
-  background: var(--thumb-bg);
-  transition: opacity 0.25s ease;
+  background: var(--mat);
+  box-shadow: var(--frame-shadow);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
 }
 
-.work-thumb canvas {
+.work-thumb-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--thumb-bg);
+}
+
+.work-thumb-inner canvas {
   position: absolute;
   inset: 0;
   width: 100% !important;
@@ -135,7 +145,8 @@ a {
 }
 
 .work-tile:hover .work-thumb {
-  opacity: 0.85;
+  box-shadow: 0 32px 56px -24px rgba(23, 18, 23, 0.4), 0 2px 8px rgba(23, 18, 23, 0.08);
+  transform: translateY(-2px);
 }
 
 .work-caption {
@@ -188,10 +199,17 @@ a {
 
 .canvas-frame {
   margin: 2rem 0;
+  padding: 14px;
   border: 1px solid var(--line);
-  overflow: hidden;
   width: fit-content;
   max-width: 100%;
+  background: var(--mat);
+  box-shadow: var(--frame-shadow);
+  line-height: 0;
+}
+
+.canvas-frame-inner {
+  overflow: hidden;
   background: var(--thumb-bg);
   line-height: 0;
 }
