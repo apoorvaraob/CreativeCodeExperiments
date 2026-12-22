@@ -2,11 +2,13 @@
 let perlin_sketch = function(perlin) {
 
   var t;
+  const bgColor = '#170f18';
+
   perlin.setup = function(){
     perlin.createCanvas(800, 300);
     //perlin.createCanvas(perlin.displayWidth, perlin.displayHeight);
     perlin.stroke(0, 18);
-    perlin.background('#87ceeb');
+    perlin.background(bgColor);
     perlin.frameRate(30);
     t = 0;
   }
@@ -24,8 +26,8 @@ let perlin_sketch = function(perlin) {
   perlin.draw = function(){
 
     perlin.noStroke();
-    cloudColor = perlin.color(255);
-    cloudColor.setAlpha(128);
+    cloudColor = perlin.color('#f7b8d6');
+    cloudColor.setAlpha(120);
     perlin.fill(cloudColor);
     perlin.beginShape();
     perlin.vertex(perlin.getPointX(t), perlin.getPointY(t), 100);
@@ -40,8 +42,8 @@ let perlin_sketch = function(perlin) {
 
     // clear the background every 500 frames using mod (%) operator
     if (perlin.frameCount % 200 == 0) {
-    perlin.background('#87ceeb');
-    
+    perlin.background(bgColor);
+
     }
     }
   };

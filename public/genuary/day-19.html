@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Day 19 — 16×16 — Genuary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="../stylesheets/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.1.9/lib/p5.js"></script>
+    <script src="../javascripts/genuary/day-19.js"></script>
+  </head>
+  <body>
+    <nav class="top-nav">
+      <a href="../index.html" class="wordmark">Creative Code Experiments</a>
+      <div class="top-nav-links">
+        <a href="index.html">Genuary</a>
+        <a href="../index.html">Index</a>
+      </div>
+    </nav>
+
+    <main class="piece">
+      <p class="eyebrow">Genuary — Day 19</p>
+      <h1>16×16</h1>
+      <p class="piece-medium">p5.js, real-time generative animation, 800 × 600 px</p>
+      <div class="canvas-frame"><div class="canvas-frame-inner" id="day-19"></div></div>
+      <p class="piece-desc">
+        Sixteen by sixteen pixels was the size of the icons, cursors and game characters of early personal computers. This piece invents a new creature at that size every few seconds.
+      </p>
+      <p class="piece-desc">
+        Each creature begins as random noise on half the grid. The noise is mirrored for symmetry, smoothed by a simple cellular rule, then outlined, lit from above and given two eyes. New creatures dissolve in pixel by pixel, and the ones before them line up along the floor.
+      </p>
+    </main>
+
+    <nav class="pagination">
+      <a href="day-18.html">← Day 18</a>
+      <a href="day-20.html">Day 20 →</a>
+    </nav>
+
+    <footer class="site-footer">
+      <p>Prompt from <a href="https://genuary.art" target="_blank" rel="noopener">genuary.art</a>.</p>
+    </footer>
+
+    <script>
+      new p5(genuary_day19, 'day-19');
+    </script>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Day 11 — Quine — Genuary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="../stylesheets/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.1.9/lib/p5.js"></script>
+    <script src="../javascripts/genuary/day-11.js"></script>
+  </head>
+  <body>
+    <nav class="top-nav">
+      <a href="../index.html" class="wordmark">Creative Code Experiments</a>
+      <div class="top-nav-links">
+        <a href="index.html">Genuary</a>
+        <a href="../index.html">Index</a>
+      </div>
+    </nav>
+
+    <main class="piece">
+      <p class="eyebrow">Genuary — Day 11</p>
+      <h1>Quine</h1>
+      <p class="piece-medium">p5.js, the sketch’s own source code, 800 × 600 px</p>
+      <div class="canvas-frame"><div class="canvas-frame-inner" id="day-11"></div></div>
+      <p class="piece-desc">
+        A quine is a program whose only output is its own source code. Douglas Hofstadter coined the name in <em>Gödel, Escher, Bach</em> (1979), after the philosopher W. V. O. Quine, who wrote about self-reference.
+      </p>
+      <p class="piece-desc">
+        Here the sketch types its own text onto the canvas, line by line, so the cursor is writing out the instructions that move it. A purist would call this a cheat, since the program reads its own text instead of rebuilding it from nothing, but the effect is the same: the picture and the program are one thing. When the last brace is in place, the code glows, fades, and the typing starts again.
+      </p>
+    </main>
+
+    <nav class="pagination">
+      <a href="day-10.html">← Day 10</a>
+      <a href="day-12.html">Day 12 →</a>
+    </nav>
+
+    <footer class="site-footer">
+      <p>Prompt from <a href="https://genuary.art" target="_blank" rel="noopener">genuary.art</a>.</p>
+    </footer>
+
+    <script>
+      new p5(genuary_day11, 'day-11');
+    </script>
+  </body>
+</html>

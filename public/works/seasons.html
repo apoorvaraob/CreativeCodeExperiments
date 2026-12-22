@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Seasons — Creative Code Experiments</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="../stylesheets/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.1.9/lib/p5.js"></script>
+    <script src="../javascripts/seasons.js"></script>
+  </head>
+  <body>
+    <nav class="top-nav">
+      <a href="../index.html" class="wordmark">Creative Code Experiments</a>
+      <div class="top-nav-links">
+        <a href="../index.html">Index</a>
+      </div>
+    </nav>
+
+    <main class="piece">
+      <p class="eyebrow">04 — 3D · WebGL</p>
+      <h1>Seasons</h1>
+      <p class="piece-medium">p5.js and WebGL, real-time generative animation, 800 × 600 px, in gilt frame</p>
+      <div class="gilded-frame"><div class="gilded-frame-inner" id="seasons"></div></div>
+      <p class="piece-desc">
+        <em>Seasons</em> gathers the motifs of this collection into a single, continuously shifting
+        tableau. At its centre, the branching tree first studied in <em>Recursive Parsley</em> is rebuilt
+        in three dimensions and grows in before the viewer's eyes. Along its outermost twigs, cupped
+        blossoms drawn from the polar rose, the mathematical flower of <em>Dark Rose Polar Curves</em>,
+        open, hold and fall away, each lasting only a few seconds before another takes its place.
+      </p>
+      <p class="piece-desc">
+        Around this still life the rest of the collection is set in motion. The single unbroken line of
+        the harmonograph circles the tree like a comet's tail, soft noise-clouds drift across the
+        backdrop, and small motes fall, rise or hang in the air according to the time of year. Every
+        eighteen seconds the palette turns, from the blush and new green of spring to the corals and
+        teals of summer, the amber and rust of autumn, and the pale blues of winter, so that no two
+        visits find the work in quite the same state.
+      </p>
+      <p class="piece-desc">
+        The frame is no accident. Its excess of gilt, beading, rosettes and a single paste ruby gently
+        mocks the conventions by which institutions confer importance on an object. Here it surrounds
+        something that cannot be hung still, owned in a single state, or seen the same way twice.
+      </p>
+    </main>
+
+    <nav class="pagination">
+      <a href="rose-curve.html">← Dark Rose Polar Curves</a>
+      <a href="../genuary/index.html">Genuary →</a>
+    </nav>
+
+    <footer class="site-footer">
+      <p>Fun with JavaScript, p5.js, and whatever else sparks an idea.</p>
+    </footer>
+
+    <script>
+      new p5(seasons_sketch, 'seasons');
+    </script>
+  </body>
+</html>

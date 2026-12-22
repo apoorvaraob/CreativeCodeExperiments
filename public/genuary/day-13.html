@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Day 13 — Self Portrait — Genuary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="../stylesheets/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.1.9/lib/p5.js"></script>
+    <script src="../javascripts/genuary/day-13.js"></script>
+  </head>
+  <body>
+    <nav class="top-nav">
+      <a href="../index.html" class="wordmark">Creative Code Experiments</a>
+      <div class="top-nav-links">
+        <a href="index.html">Genuary</a>
+        <a href="../index.html">Index</a>
+      </div>
+    </nav>
+
+    <main class="piece">
+      <p class="eyebrow">Genuary — Day 13</p>
+      <h1>Self Portrait</h1>
+      <p class="piece-medium">p5.js, real-time generative animation, 800 × 600 px</p>
+      <div class="canvas-frame"><div class="canvas-frame-inner" id="day-13"></div></div>
+      <p class="piece-desc">
+        A portrait of this collection, made from its own motifs. The hair grows by recursive branching, as in <em>Recursive Parsley</em>. The eyes are rose curves, as in <em>Dark Rose Polar Curves</em>. The outline of the head wavers with the same noise that drives <em>Perlin Noise Clouds</em>, and the cheeks are the translucent discs of Day 1.
+      </p>
+      <p class="piece-desc">
+        The face blinks, the hair moves in an unseen breeze, and the mouth is traced by several lines that never quite agree. It is less a likeness of a person than of a practice: the habits of hand that recur across these works.
+      </p>
+    </main>
+
+    <nav class="pagination">
+      <a href="day-12.html">← Day 12</a>
+      <a href="day-14.html">Day 14 →</a>
+    </nav>
+
+    <footer class="site-footer">
+      <p>Prompt from <a href="https://genuary.art" target="_blank" rel="noopener">genuary.art</a>.</p>
+    </footer>
+
+    <script>
+      new p5(genuary_day13, 'day-13');
+    </script>
+  </body>
+</html>
