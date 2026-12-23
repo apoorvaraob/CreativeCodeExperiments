@@ -10,18 +10,50 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
     />
     <link rel="stylesheet" href="stylesheets/style.css" />
+    <link rel="stylesheet" href="stylesheets/day-28.css" />
     <script src="https://cdn.jsdelivr.net/npm/p5@1.1.9/lib/p5.js"></script>
+    <script src="javascripts/mount-sketch.js"></script>
     <script src="javascripts/perlin-noise.js"></script>
     <script src="javascripts/parsley.js"></script>
     <script src="javascripts/rose-curve.js"></script>
-    <script src="javascripts/one-line.js"></script>
     <script src="javascripts/seasons.js"></script>
+    <script src="javascripts/genuary/day-01.js"></script>
+    <script src="javascripts/genuary/day-02.js"></script>
+    <script src="javascripts/genuary/day-03.js"></script>
+    <script src="javascripts/genuary/day-04.js"></script>
+    <script src="javascripts/genuary/day-05.js"></script>
+    <script src="javascripts/genuary/day-06.js"></script>
+    <script src="javascripts/genuary/day-07.js"></script>
+    <script src="javascripts/genuary/day-08.js"></script>
+    <script src="javascripts/genuary/day-09.js"></script>
+    <script src="javascripts/genuary/day-10.js"></script>
+    <script src="javascripts/genuary/day-11.js"></script>
+    <script src="javascripts/genuary/day-12.js"></script>
+    <script src="javascripts/genuary/day-13.js"></script>
+    <script src="javascripts/genuary/day-14.js"></script>
+    <script src="javascripts/genuary/day-15.js"></script>
+    <script src="javascripts/genuary/day-16.js"></script>
+    <script src="javascripts/genuary/day-17.js"></script>
+    <script src="javascripts/genuary/day-18.js"></script>
+    <script src="javascripts/genuary/day-19.js"></script>
+    <script src="javascripts/one-line.js"></script>
+    <script src="javascripts/genuary/day-21.js"></script>
+    <script src="javascripts/genuary/day-22.js"></script>
+    <script src="javascripts/genuary/day-23.js"></script>
+    <script src="javascripts/genuary/day-24.js"></script>
+    <script src="javascripts/genuary/day-25.js"></script>
+    <script src="javascripts/genuary/day-26.js"></script>
+    <script src="javascripts/genuary/day-27.js"></script>
+    <script src="javascripts/genuary/day-29.js"></script>
+    <script src="javascripts/genuary/day-30.js"></script>
+    <script src="javascripts/genuary/day-31.js"></script>
   </head>
   <body>
     <nav class="top-nav">
       <a href="index.html" class="wordmark">Creative Code Experiments</a>
       <div class="top-nav-links">
-        <a href="genuary/index.html">Genuary</a>
+        <a href="#works">Works</a>
+        <a href="#genuary">Genuary</a>
       </div>
     </nav>
 
@@ -30,7 +62,12 @@
       <h1>Making beautiful things.</h1>
     </header>
 
-    <main class="work-grid">
+    <section class="section-head" id="works">
+      <p class="eyebrow">Selected works</p>
+      <h2>Works</h2>
+    </section>
+
+    <main class="work-grid work-grid-section">
       <a class="work-tile" href="works/clouds.html">
         <div class="work-thumb"><div class="work-thumb-inner" id="thumb-perlin"></div></div>
         <div class="work-caption">
@@ -74,29 +111,412 @@
           <span class="work-medium">3D · WebGL</span>
         </div>
       </a>
+    </main>
 
-      <a class="work-tile" href="genuary/index.html">
-        <div class="work-thumb"><div class="work-thumb-inner" id="thumb-genuary"></div></div>
+    <section class="section-head" id="genuary">
+      <p class="eyebrow">January 2026 · 31 prompts</p>
+      <h2>Genuary</h2>
+      <p class="piece-desc">
+        One piece for each daily prompt from
+        <a href="https://genuary.art" target="_blank" rel="noopener">genuary.art</a>.
+        <a href="genuary/index.html">View the series page →</a>
+      </p>
+    </section>
+
+    <div class="work-grid">
+      <a class="work-tile" href="genuary/day-01.html">
+        <div class="work-thumb"><div class="work-thumb-inner" id="thumb-day01"></div></div>
         <div class="work-caption">
           <div class="work-caption-top">
-            <span class="work-index">05</span>
-            <span class="work-title">Genuary</span>
+            <span class="work-index">Day 1</span>
+            <span class="work-title">One Color, One Shape</span>
           </div>
-          <span class="work-medium">Ongoing series</span>
+          <span class="work-medium">Op art</span>
         </div>
       </a>
-    </main>
+
+      <a class="work-tile" href="genuary/day-02.html">
+        <div class="work-thumb"><div class="work-thumb-inner" id="thumb-day02"></div></div>
+        <div class="work-caption">
+          <div class="work-caption-top">
+            <span class="work-index">Day 2</span>
+            <span class="work-title">Twelve Principles of Animation</span>
+          </div>
+          <span class="work-medium">Character animation</span>
+        </div>
+      </a>
+
+      <a class="work-tile" href="genuary/day-03.html">
+        <div class="work-thumb"><div class="work-thumb-inner" id="thumb-day03"></div></div>
+        <div class="work-caption">
+          <div class="work-caption-top">
+            <span class="work-index">Day 3</span>
+            <span class="work-title">Fibonacci Forever</span>
+          </div>
+          <span class="work-medium">Infinite zoom</span>
+        </div>
+      </a>
+
+      <a class="work-tile" href="genuary/day-04.html">
+        <div class="work-thumb"><div class="work-thumb-inner" id="thumb-day04"></div></div>
+        <div class="work-caption">
+          <div class="work-caption-top">
+            <span class="work-index">Day 4</span>
+            <span class="work-title">Lowres</span>
+          </div>
+          <span class="work-medium">Dithered pixels</span>
+        </div>
+      </a>
+
+      <a class="work-tile" href="genuary/day-05.html">
+        <div class="work-thumb"><div class="work-thumb-inner" id="thumb-day05"></div></div>
+        <div class="work-caption">
+          <div class="work-caption-top">
+            <span class="work-index">Day 5</span>
+            <span class="work-title">Write “Genuary” (No Fonts)</span>
+          </div>
+          <span class="work-medium">Plotted letterforms</span>
+        </div>
+      </a>
+
+      <a class="work-tile" href="genuary/day-06.html">
+        <div class="work-thumb"><div class="work-thumb-inner" id="thumb-day06"></div></div>
+        <div class="work-caption">
+          <div class="work-caption-top">
+            <span class="work-index">Day 6</span>
+            <span class="work-title">Lights On/Off</span>
+          </div>
+          <span class="work-medium">Interactive</span>
+        </div>
+      </a>
+
+      <a class="work-tile" href="genuary/day-07.html">
+        <div class="work-thumb"><div class="work-thumb-inner" id="thumb-day07"></div></div>
+        <div class="work-caption">
+          <div class="work-caption-top">
+            <span class="work-index">Day 7</span>
+            <span class="work-title">Boolean Algebra</span>
+          </div>
+          <span class="work-medium">XOR compositing</span>
+        </div>
+      </a>
+
+      <a class="work-tile" href="genuary/day-08.html">
+        <div class="work-thumb"><div class="work-thumb-inner" id="thumb-day08"></div></div>
+        <div class="work-caption">
+          <div class="work-caption-top">
+            <span class="work-index">Day 8</span>
+            <span class="work-title">A City</span>
+          </div>
+          <span class="work-medium">Procedural skyline</span>
+        </div>
+      </a>
+
+      <a class="work-tile" href="genuary/day-09.html">
+        <div class="work-thumb"><div class="work-thumb-inner" id="thumb-day09"></div></div>
+        <div class="work-caption">
+          <div class="work-caption-top">
+            <span class="work-index">Day 9</span>
+            <span class="work-title">Crazy Automaton</span>
+          </div>
+          <span class="work-medium">Cellular automaton</span>
+        </div>
+      </a>
+
+      <a class="work-tile" href="genuary/day-10.html">
+        <div class="work-thumb"><div class="work-thumb-inner" id="thumb-day10"></div></div>
+        <div class="work-caption">
+          <div class="work-caption-top">
+            <span class="work-index">Day 10</span>
+            <span class="work-title">Polar Coordinates</span>
+          </div>
+          <span class="work-medium">Noise rings</span>
+        </div>
+      </a>
+
+      <a class="work-tile" href="genuary/day-11.html">
+        <div class="work-thumb"><div class="work-thumb-inner" id="thumb-day11"></div></div>
+        <div class="work-caption">
+          <div class="work-caption-top">
+            <span class="work-index">Day 11</span>
+            <span class="work-title">Quine</span>
+          </div>
+          <span class="work-medium">Self-printing code</span>
+        </div>
+      </a>
+
+      <a class="work-tile" href="genuary/day-12.html">
+        <div class="work-thumb"><div class="work-thumb-inner" id="thumb-day12"></div></div>
+        <div class="work-caption">
+          <div class="work-caption-top">
+            <span class="work-index">Day 12</span>
+            <span class="work-title">Boxes Only</span>
+          </div>
+          <span class="work-medium">WebGL boxes</span>
+        </div>
+      </a>
+
+      <a class="work-tile" href="genuary/day-13.html">
+        <div class="work-thumb"><div class="work-thumb-inner" id="thumb-day13"></div></div>
+        <div class="work-caption">
+          <div class="work-caption-top">
+            <span class="work-index">Day 13</span>
+            <span class="work-title">Self Portrait</span>
+          </div>
+          <span class="work-medium">Line portrait</span>
+        </div>
+      </a>
+
+      <a class="work-tile" href="genuary/day-14.html">
+        <div class="work-thumb"><div class="work-thumb-inner" id="thumb-day14"></div></div>
+        <div class="work-caption">
+          <div class="work-caption-top">
+            <span class="work-index">Day 14</span>
+            <span class="work-title">Everything Fits Perfectly</span>
+          </div>
+          <span class="work-medium">Guillotine tiling</span>
+        </div>
+      </a>
+
+      <a class="work-tile" href="genuary/day-15.html">
+        <div class="work-thumb"><div class="work-thumb-inner" id="thumb-day15"></div></div>
+        <div class="work-caption">
+          <div class="work-caption-top">
+            <span class="work-index">Day 15</span>
+            <span class="work-title">Invisible Object</span>
+          </div>
+          <span class="work-medium">Shadow study</span>
+        </div>
+      </a>
+
+      <a class="work-tile" href="genuary/day-16.html">
+        <div class="work-thumb"><div class="work-thumb-inner" id="thumb-day16"></div></div>
+        <div class="work-caption">
+          <div class="work-caption-top">
+            <span class="work-index">Day 16</span>
+            <span class="work-title">Order and Disorder</span>
+          </div>
+          <span class="work-medium">Field of strokes</span>
+        </div>
+      </a>
+
+      <a class="work-tile" href="genuary/day-17.html">
+        <div class="work-thumb"><div class="work-thumb-inner" id="thumb-day17"></div></div>
+        <div class="work-caption">
+          <div class="work-caption-top">
+            <span class="work-index">Day 17</span>
+            <span class="work-title">Wallpaper Group</span>
+          </div>
+          <span class="work-medium">Symmetry groups</span>
+        </div>
+      </a>
+
+      <a class="work-tile" href="genuary/day-18.html">
+        <div class="work-thumb"><div class="work-thumb-inner" id="thumb-day18"></div></div>
+        <div class="work-caption">
+          <div class="work-caption-top">
+            <span class="work-index">Day 18</span>
+            <span class="work-title">Unexpected Path</span>
+          </div>
+          <span class="work-medium">Truchet walkers</span>
+        </div>
+      </a>
+
+      <a class="work-tile" href="genuary/day-19.html">
+        <div class="work-thumb"><div class="work-thumb-inner" id="thumb-day19"></div></div>
+        <div class="work-caption">
+          <div class="work-caption-top">
+            <span class="work-index">Day 19</span>
+            <span class="work-title">16×16</span>
+          </div>
+          <span class="work-medium">Pixel sprites</span>
+        </div>
+      </a>
+
+      <a class="work-tile" href="genuary/day-20.html">
+        <div class="work-thumb"><div class="work-thumb-inner" id="thumb-day20"></div></div>
+        <div class="work-caption">
+          <div class="work-caption-top">
+            <span class="work-index">Day 20</span>
+            <span class="work-title">One Line</span>
+          </div>
+          <span class="work-medium">Harmonograph</span>
+        </div>
+      </a>
+
+      <a class="work-tile" href="genuary/day-21.html">
+        <div class="work-thumb"><div class="work-thumb-inner" id="thumb-day21"></div></div>
+        <div class="work-caption">
+          <div class="work-caption-top">
+            <span class="work-index">Day 21</span>
+            <span class="work-title">Bauhaus Poster</span>
+          </div>
+          <span class="work-medium">Geometric modules</span>
+        </div>
+      </a>
+
+      <a class="work-tile" href="genuary/day-22.html">
+        <div class="work-thumb"><div class="work-thumb-inner" id="thumb-day22"></div></div>
+        <div class="work-caption">
+          <div class="work-caption-top">
+            <span class="work-index">Day 22</span>
+            <span class="work-title">Pen Plotter Ready</span>
+          </div>
+          <span class="work-medium">SVG linework</span>
+        </div>
+      </a>
+
+      <a class="work-tile" href="genuary/day-23.html">
+        <div class="work-thumb"><div class="work-thumb-inner" id="thumb-day23"></div></div>
+        <div class="work-caption">
+          <div class="work-caption-top">
+            <span class="work-index">Day 23</span>
+            <span class="work-title">Transparency</span>
+          </div>
+          <span class="work-medium">Glass panes</span>
+        </div>
+      </a>
+
+      <a class="work-tile" href="genuary/day-24.html">
+        <div class="work-thumb"><div class="work-thumb-inner" id="thumb-day24"></div></div>
+        <div class="work-caption">
+          <div class="work-caption-top">
+            <span class="work-index">Day 24</span>
+            <span class="work-title">Perfectionist’s Nightmare</span>
+          </div>
+          <span class="work-medium">Endless correction</span>
+        </div>
+      </a>
+
+      <a class="work-tile" href="genuary/day-25.html">
+        <div class="work-thumb"><div class="work-thumb-inner" id="thumb-day25"></div></div>
+        <div class="work-caption">
+          <div class="work-caption-top">
+            <span class="work-index">Day 25</span>
+            <span class="work-title">Organic Geometry</span>
+          </div>
+          <span class="work-medium">Differential growth</span>
+        </div>
+      </a>
+
+      <a class="work-tile" href="genuary/day-26.html">
+        <div class="work-thumb"><div class="work-thumb-inner" id="thumb-day26"></div></div>
+        <div class="work-caption">
+          <div class="work-caption-top">
+            <span class="work-index">Day 26</span>
+            <span class="work-title">Recursive Grids</span>
+          </div>
+          <span class="work-medium">Nested subdivision</span>
+        </div>
+      </a>
+
+      <a class="work-tile" href="genuary/day-27.html">
+        <div class="work-thumb"><div class="work-thumb-inner" id="thumb-day27"></div></div>
+        <div class="work-caption">
+          <div class="work-caption-top">
+            <span class="work-index">Day 27</span>
+            <span class="work-title">Lifeform</span>
+          </div>
+          <span class="work-medium">Jellyfish</span>
+        </div>
+      </a>
+
+      <a class="work-tile" href="genuary/day-28.html">
+        <div class="work-thumb"><div class="work-thumb-inner" id="thumb-day28">
+          <div class="html-piece" aria-label="Grid of squares morphing into circles in a ripple">
+            <i style="--d:14"></i><i style="--d:12"></i><i style="--d:11"></i><i style="--d:9"></i><i style="--d:9"></i><i style="--d:8"></i><i style="--d:8"></i><i style="--d:9"></i><i style="--d:9"></i><i style="--d:11"></i><i style="--d:12"></i><i style="--d:14"></i>
+            <i style="--d:13"></i><i style="--d:11"></i><i style="--d:9"></i><i style="--d:8"></i><i style="--d:7"></i><i style="--d:6"></i><i style="--d:6"></i><i style="--d:7"></i><i style="--d:8"></i><i style="--d:9"></i><i style="--d:11"></i><i style="--d:13"></i>
+            <i style="--d:12"></i><i style="--d:10"></i><i style="--d:8"></i><i style="--d:6"></i><i style="--d:5"></i><i style="--d:4"></i><i style="--d:4"></i><i style="--d:5"></i><i style="--d:6"></i><i style="--d:8"></i><i style="--d:10"></i><i style="--d:12"></i>
+            <i style="--d:11"></i><i style="--d:9"></i><i style="--d:7"></i><i style="--d:5"></i><i style="--d:4"></i><i style="--d:2"></i><i style="--d:2"></i><i style="--d:4"></i><i style="--d:5"></i><i style="--d:7"></i><i style="--d:9"></i><i style="--d:11"></i>
+            <i style="--d:11"></i><i style="--d:9"></i><i style="--d:7"></i><i style="--d:5"></i><i style="--d:3"></i><i style="--d:1"></i><i style="--d:1"></i><i style="--d:3"></i><i style="--d:5"></i><i style="--d:7"></i><i style="--d:9"></i><i style="--d:11"></i>
+            <i style="--d:11"></i><i style="--d:9"></i><i style="--d:7"></i><i style="--d:5"></i><i style="--d:4"></i><i style="--d:2"></i><i style="--d:2"></i><i style="--d:4"></i><i style="--d:5"></i><i style="--d:7"></i><i style="--d:9"></i><i style="--d:11"></i>
+            <i style="--d:12"></i><i style="--d:10"></i><i style="--d:8"></i><i style="--d:6"></i><i style="--d:5"></i><i style="--d:4"></i><i style="--d:4"></i><i style="--d:5"></i><i style="--d:6"></i><i style="--d:8"></i><i style="--d:10"></i><i style="--d:12"></i>
+            <i style="--d:13"></i><i style="--d:11"></i><i style="--d:9"></i><i style="--d:8"></i><i style="--d:7"></i><i style="--d:6"></i><i style="--d:6"></i><i style="--d:7"></i><i style="--d:8"></i><i style="--d:9"></i><i style="--d:11"></i><i style="--d:13"></i>
+            <i style="--d:14"></i><i style="--d:12"></i><i style="--d:11"></i><i style="--d:9"></i><i style="--d:9"></i><i style="--d:8"></i><i style="--d:8"></i><i style="--d:9"></i><i style="--d:9"></i><i style="--d:11"></i><i style="--d:12"></i><i style="--d:14"></i>
+          </div>
+        </div></div>
+        <div class="work-caption">
+          <div class="work-caption-top">
+            <span class="work-index">Day 28</span>
+            <span class="work-title">No Libraries, Only HTML</span>
+          </div>
+          <span class="work-medium">HTML and CSS</span>
+        </div>
+      </a>
+
+      <a class="work-tile" href="genuary/day-29.html">
+        <div class="work-thumb"><div class="work-thumb-inner" id="thumb-day29"></div></div>
+        <div class="work-caption">
+          <div class="work-caption-top">
+            <span class="work-index">Day 29</span>
+            <span class="work-title">Genetic Evolution</span>
+          </div>
+          <span class="work-medium">Evolving curves</span>
+        </div>
+      </a>
+
+      <a class="work-tile" href="genuary/day-30.html">
+        <div class="work-thumb"><div class="work-thumb-inner" id="thumb-day30"></div></div>
+        <div class="work-caption">
+          <div class="work-caption-top">
+            <span class="work-index">Day 30</span>
+            <span class="work-title">It’s Not a Bug, It’s a Feature</span>
+          </div>
+          <span class="work-medium">Stride glitch</span>
+        </div>
+      </a>
+
+      <a class="work-tile" href="genuary/day-31.html">
+        <div class="work-thumb"><div class="work-thumb-inner" id="thumb-day31"></div></div>
+        <div class="work-caption">
+          <div class="work-caption-top">
+            <span class="work-index">Day 31</span>
+            <span class="work-title">GLSL Day</span>
+          </div>
+          <span class="work-medium">Fragment shader</span>
+        </div>
+      </a>
+    </div>
 
     <footer class="site-footer">
       <p>Fun with JavaScript, p5.js, and whatever else sparks an idea.</p>
     </footer>
 
     <script>
-      new p5(perlin_sketch, 'thumb-perlin');
-      new p5(parsley_sketch, 'thumb-parsley');
-      new p5(rose_sketch, 'thumb-rose');
-      new p5(seasons_sketch, 'thumb-seasons');
-      new p5(one_line_sketch, 'thumb-genuary');
+      mountSketch(perlin_sketch, 'thumb-perlin');
+      mountSketch(parsley_sketch, 'thumb-parsley');
+      mountSketch(rose_sketch, 'thumb-rose');
+      mountSketch(seasons_sketch, 'thumb-seasons');
+      mountSketch(genuary_day01, 'thumb-day01');
+      mountSketch(genuary_day02, 'thumb-day02');
+      mountSketch(genuary_day03, 'thumb-day03');
+      mountSketch(genuary_day04, 'thumb-day04');
+      mountSketch(genuary_day05, 'thumb-day05');
+      mountSketch(genuary_day06, 'thumb-day06');
+      mountSketch(genuary_day07, 'thumb-day07');
+      mountSketch(genuary_day08, 'thumb-day08');
+      mountSketch(genuary_day09, 'thumb-day09');
+      mountSketch(genuary_day10, 'thumb-day10');
+      mountSketch(genuary_day11, 'thumb-day11');
+      mountSketch(genuary_day12, 'thumb-day12');
+      mountSketch(genuary_day13, 'thumb-day13');
+      mountSketch(genuary_day14, 'thumb-day14');
+      mountSketch(genuary_day15, 'thumb-day15');
+      mountSketch(genuary_day16, 'thumb-day16');
+      mountSketch(genuary_day17, 'thumb-day17');
+      mountSketch(genuary_day18, 'thumb-day18');
+      mountSketch(genuary_day19, 'thumb-day19');
+      mountSketch(one_line_sketch, 'thumb-day20');
+      mountSketch(genuary_day21, 'thumb-day21');
+      mountSketch(genuary_day22, 'thumb-day22');
+      mountSketch(genuary_day23, 'thumb-day23');
+      mountSketch(genuary_day24, 'thumb-day24');
+      mountSketch(genuary_day25, 'thumb-day25');
+      mountSketch(genuary_day26, 'thumb-day26');
+      mountSketch(genuary_day27, 'thumb-day27');
+      mountSketch(genuary_day29, 'thumb-day29');
+      mountSketch(genuary_day30, 'thumb-day30');
+      mountSketch(genuary_day31, 'thumb-day31');
     </script>
   </body>
 </html>
