@@ -5,8 +5,8 @@
 
 let genuary_day16 = function(p) {
   const COLS = 32, ROWS = 24, SP = 25, LEN = 14;
-  const CALM = [255, 179, 212];
-  const HOT = [214, 64, 120];
+  const CALM = [247, 228, 187];
+  const HOT = [198, 155, 80];
 
   p.setup = function() {
     p.createCanvas(800, 600);
@@ -19,7 +19,7 @@ let genuary_day16 = function(p) {
   };
 
   p.draw = function() {
-    p.background('#170f18');
+    p.background('#12100d');
     const t = p.frameCount * 0.008;
     for (let i = 0; i < COLS; i++) {
       for (let j = 0; j < ROWS; j++) {

@@ -11,6 +11,7 @@
     />
     <link rel="stylesheet" href="../stylesheets/style.css" />
     <script src="https://cdn.jsdelivr.net/npm/p5@1.1.9/lib/p5.js"></script>
+    <script src="../javascripts/mount-sketch.js"></script>
     <script src="../javascripts/genuary/day-31.js"></script>
   </head>
   <body>
@@ -31,7 +32,7 @@
         Every pixel of this piece is calculated separately, in parallel, on the graphics card, by a small program written in GLSL, the shading language of WebGL. Nothing is drawn in the usual sense. On every frame, the shader is simply asked what color each point should be.
       </p>
       <p class="piece-desc">
-        Its answer begins with fractal noise, which is then warped through itself twice, a technique called domain warping, until it flows like ink in water. The result is mapped onto the series palette and crossed by a five-petal rose, the motif that has run through this collection, its outline bent by the noise.
+        Here the answer is a sheet of silk hanging in a dark room. Its folds are a height field of warped fractal noise. The shader measures the slope of that field at every pixel to find which way the cloth faces, then lights it with a key light, a soft sheen at grazing angles and a warm glow passing through the thin fabric from behind. A five-petal rose, the motif that has run through this collection, is stitched into the cloth in gold thread and rides on its folds.
       </p>
     </main>
 
@@ -45,7 +46,7 @@
     </footer>
 
     <script>
-      new p5(genuary_day31, 'day-31');
+      mountSketch(genuary_day31, 'day-31');
     </script>
   </body>
 </html>

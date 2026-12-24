@@ -6,7 +6,7 @@
 
 let genuary_day03 = function(p) {
   const PHI = (1 + Math.sqrt(5)) / 2;
-  const PALETTE = [[58, 12, 32], [107, 19, 50], [163, 33, 86], [216, 65, 127], [255, 143, 199]];
+  const PALETTE = [[53, 38, 17], [97, 70, 29], [149, 110, 47], [199, 157, 82], [243, 214, 155]];
   // Fixed point of z -> PHI + (i / PHI) z, the spiral's centre.
   const D = 1 + 1 / (PHI * PHI);
   const P = [PHI / D, 1 / D];
@@ -28,7 +28,7 @@ let genuary_day03 = function(p) {
   };
 
   p.draw = function() {
-    p.background('#170f18');
+    p.background('#12100d');
     const time = p.frameCount / PERIOD;
     const loop = Math.floor(time);
     const t = time - loop;
@@ -40,7 +40,7 @@ let genuary_day03 = function(p) {
       levels.push({ k, mag, ang: ((k - t) * Math.PI) / 2 });
     }
 
-    p.stroke(23, 15, 24);
+    p.stroke(18, 16, 13);
     p.strokeWeight(1.5);
     for (const { k, mag, ang } of levels) {
       const c = CORNERS.map(([x, y]) => toScreen(x, y, mag, ang));
@@ -50,7 +50,7 @@ let genuary_day03 = function(p) {
     }
 
     p.noFill();
-    p.stroke(255, 224, 236);
+    p.stroke(252, 244, 227);
     p.strokeWeight(2.5);
     p.beginShape();
     for (const { mag, ang } of levels) {

@@ -5,7 +5,7 @@
 
 let genuary_day22 = function(p) {
   const PAPER = [246, 240, 236];
-  const INK = [107, 16, 48];
+  const INK = [97, 69, 26];
   const SEP = 7, STEP = 3, MAXSTEPS = 260, MARGIN = 50;
   const SPEED = 1800;   // px of line plotted per frame
   const HOLD = 150;
@@ -88,7 +88,7 @@ let genuary_day22 = function(p) {
     const body = paths
       .map(l => `<polyline points="${l.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ')}"/>`)
       .join('\n');
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">\n<g fill="none" stroke="#6b1030" stroke-width="1" stroke-linecap="round">\n${body}\n</g>\n</svg>\n`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">\n<g fill="none" stroke="#61451a" stroke-width="1" stroke-linecap="round">\n${body}\n</g>\n</svg>\n`;
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
     a.download = 'genuary-day-22.svg';

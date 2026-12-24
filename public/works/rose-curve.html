@@ -11,6 +11,7 @@
     />
     <link rel="stylesheet" href="../stylesheets/style.css" />
     <script src="https://cdn.jsdelivr.net/npm/p5@1.1.9/lib/p5.js"></script>
+    <script src="../javascripts/mount-sketch.js"></script>
     <script src="../javascripts/rose-curve.js"></script>
   </head>
   <body>
@@ -26,7 +27,7 @@
       <h1>Dark Rose Polar Curves</h1>
       <div class="canvas-frame"><div class="canvas-frame-inner" id="rose-curve"></div></div>
       <p class="piece-desc">
-        Layered polar roses, r = sin(n&theta;), in shades of dark pink, slowly rotating and morphing
+        Layered polar roses, r = sin(n&theta;), in shades of bronze and gold, slowly rotating and morphing
         petal count.
       </p>
     </main>
@@ -41,7 +42,7 @@
     </footer>
 
     <script>
-      new p5(rose_sketch, 'rose-curve');
+      mountSketch(rose_sketch, 'rose-curve');
     </script>
   </body>
 </html>

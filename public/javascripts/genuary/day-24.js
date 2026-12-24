@@ -28,7 +28,7 @@ let genuary_day24 = function(p) {
   p.draw = function() {
     const f = p.frameCount % CYCLE;
     if (f === 0) reset();
-    p.background('#170f18');
+    p.background('#12100d');
 
     // errors arrive faster and faster
     const rate = 0.03 + 0.9 * Math.pow(f / CYCLE, 2);
@@ -60,7 +60,7 @@ let genuary_day24 = function(p) {
         c.dx *= 0.75; c.dy *= 0.75; c.r *= 0.75;
       }
       // alignment guides
-      p.stroke(255, 179, 212, 60);
+      p.stroke(247, 228, 187, 60);
       p.strokeWeight(1);
       p.line(0, ty, 800, ty);
       p.line(tx, 0, tx, 600);
@@ -73,7 +73,7 @@ let genuary_day24 = function(p) {
       const e = err(c);
       if (e > 0.5) out++;
       const h = Math.min(1, e / 25);
-      p.stroke(255 - 29 * h, 179 - 140 * h, 212 - 120 * h);
+      p.stroke(247 - 51 * h, 228 - 108 * h, 187 - 143 * h);
       p.strokeWeight(k === target ? 2.6 : 1.8);
       p.push();
       p.translate(OX + (k % COLS) * SP + c.dx, OY + Math.floor(k / COLS) * SP + c.dy);
@@ -83,13 +83,13 @@ let genuary_day24 = function(p) {
     }
 
     if (target >= 0) {
-      p.stroke(255, 235, 244);
+      p.stroke(253, 248, 237);
       p.strokeWeight(1.5);
       p.circle(fixer.x, fixer.y, 52);
     }
 
     p.noStroke();
-    p.fill(255, 179, 212);
+    p.fill(247, 228, 187);
     p.textFont('Inter, sans-serif');
     p.textSize(13);
     p.textAlign(p.LEFT, p.CENTER);

@@ -1,9 +1,9 @@
 // Genuary Day 1: "One color, one shape"
-// Only circles, only one pink. Two wave sources drift over a grid and
+// Only circles, only one gold. Two wave sources drift over a grid and
 // swell or shrink each disc; overlaps build deeper tones from one color.
 
 let genuary_day01 = function(p) {
-  const COLOR = [226, 69, 123];
+  const COLOR = [209, 165, 86];
   const SPACING = 36;
 
   p.setup = function() {
@@ -12,7 +12,7 @@ let genuary_day01 = function(p) {
   };
 
   p.draw = function() {
-    p.background('#170f18');
+    p.background('#12100d');
     const t = p.frameCount * 0.03;
     const ax = 400 + 220 * Math.cos(t * 0.31);
     const ay = 300 + 140 * Math.sin(t * 0.43);

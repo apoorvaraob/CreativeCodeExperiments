@@ -11,6 +11,7 @@
     />
     <link rel="stylesheet" href="../stylesheets/style.css" />
     <script src="https://cdn.jsdelivr.net/npm/p5@1.1.9/lib/p5.js"></script>
+    <script src="../javascripts/mount-sketch.js"></script>
     <script src="../javascripts/genuary/day-12.js"></script>
   </head>
   <body>
@@ -28,7 +29,10 @@
       <p class="piece-medium">p5.js and WebGL, real-time generative animation, 800 × 600 px</p>
       <div class="canvas-frame"><div class="canvas-frame-inner" id="day-12"></div></div>
       <p class="piece-desc">
-        Every form here is a box. One hundred and sixty-nine of them stand on a thirteen-by-thirteen grid, lit from two directions and seen from so far away that the perspective almost vanishes, like an architect’s axonometric drawing.
+        Every form here is a box. One hundred and sixty-nine of them stand on a thirteen-by-thirteen grid, seen from so far away that the perspective almost vanishes, like an architect’s axonometric drawing. Most are glossy ochre plastic; a few are dressed in black knit.
+      </p>
+      <p class="piece-desc">
+        Each surface is lit by a small shader program written for this piece, in the manner of a studio product shot. A long softbox overhead slides its reflection across the gloss, every edge catches a thin bevel of light, the bases settle into contact shadow, and the far rows soften into warm haze.
       </p>
       <p class="piece-desc">
         Two forces set their heights: a slow noise field that drifts like weather, and a ripple that spreads out from the centre. The grid turns slowly, and the skyline keeps rising and settling.
@@ -45,7 +49,7 @@
     </footer>
 
     <script>
-      new p5(genuary_day12, 'day-12');
+      mountSketch(genuary_day12, 'day-12');
     </script>
   </body>
 </html>

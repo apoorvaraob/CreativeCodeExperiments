@@ -6,8 +6,8 @@
 let genuary_day10 = function(p) {
   const RINGS = 42;
   const STEPS = 160;
-  const INNER = [74, 14, 38];
-  const OUTER = [255, 179, 212];
+  const INNER = [67, 48, 21];
+  const OUTER = [247, 228, 187];
 
   p.setup = function() {
     p.createCanvas(800, 600);
@@ -15,7 +15,7 @@ let genuary_day10 = function(p) {
   };
 
   p.draw = function() {
-    p.background('#170f18');
+    p.background('#12100d');
     p.translate(p.width / 2, p.height / 2);
     const t = p.frameCount * 0.01;
 

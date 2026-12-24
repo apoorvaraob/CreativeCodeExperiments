@@ -8,7 +8,7 @@ let genuary_day09 = function(p) {
   const H = 150;
   const STATES = 4;
   const THRESHOLD = 3;
-  const COLORS = [[59, 10, 32], [140, 24, 68], [216, 65, 127], [255, 179, 212]];
+  const COLORS = [[54, 38, 15], [127, 92, 37], [199, 157, 82], [247, 228, 187]];
   let cur;
   let nxt;
   let age;

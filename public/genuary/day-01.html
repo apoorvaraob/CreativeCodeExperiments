@@ -11,6 +11,7 @@
     />
     <link rel="stylesheet" href="../stylesheets/style.css" />
     <script src="https://cdn.jsdelivr.net/npm/p5@1.1.9/lib/p5.js"></script>
+    <script src="../javascripts/mount-sketch.js"></script>
     <script src="../javascripts/genuary/day-01.js"></script>
   </head>
   <body>
@@ -28,7 +29,7 @@
       <p class="piece-medium">p5.js, real-time generative animation, 800 × 600 px</p>
       <div class="canvas-frame"><div class="canvas-frame-inner" id="day-01"></div></div>
       <p class="piece-desc">
-        The prompt allows a single color and a single shape, and this work takes it at its word: every mark is a circle, and every circle is the same pink. What the constraint removes in vocabulary it returns in rhythm.
+        The prompt allows a single color and a single shape, and this work takes it at its word: every mark is a circle, and every circle is the same gold. What the constraint removes in vocabulary it returns in rhythm.
       </p>
       <p class="piece-desc">
         The discs sit on a strict grid while two unseen sources send waves across it, swelling and shrinking each circle as they pass. Where the waves agree, the discs grow until they overlap, and the stacked translucency produces deeper tones that were never painted directly. The variety in the image is not added; it is the arithmetic of one color laid over itself.
@@ -45,7 +46,7 @@
     </footer>
 
     <script>
-      new p5(genuary_day01, 'day-01');
+      mountSketch(genuary_day01, 'day-01');
     </script>
   </body>
 </html>

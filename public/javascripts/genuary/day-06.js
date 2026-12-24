@@ -45,7 +45,7 @@ let genuary_day06 = function(p) {
       total += b.level;
     });
 
-    const bg = lerp3([12, 8, 13], [40, 22, 34], total / bulbs.length);
+    const bg = lerp3([10, 8, 7], [29, 25, 20], total / bulbs.length);
     p.background(bg[0], bg[1], bg[2]);
 
     p.noStroke();
@@ -53,14 +53,14 @@ let genuary_day06 = function(p) {
     for (const b of bulbs) {
       if (b.level < 0.02) continue;
       for (let k = 0; k < 5; k++) {
-        p.fill(255, 120, 170, 10 * b.level);
+        p.fill(240, 205, 135, 10 * b.level);
         p.circle(b.x, b.y, (70 - k * 13) * 2);
       }
     }
     p.blendMode(p.BLEND);
 
     for (const b of bulbs) {
-      const c = lerp3([52, 30, 42], [255, 232, 240], b.level);
+      const c = lerp3([50, 43, 32], [252, 247, 235], b.level);
       p.fill(c[0], c[1], c[2]);
       p.circle(b.x, b.y, 18);
       if (b.level > 0.5) {

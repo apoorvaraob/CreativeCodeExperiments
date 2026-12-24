@@ -1,7 +1,7 @@
 // Genuary Day 20: "One line"
 // A harmonograph-style curve: the whole image is one continuous,
-// unbroken line, traced out over time and fading from dark maroon
-// (oldest) to light pink (newest). When a trace finishes, it pauses
+// unbroken line, traced out over time and fading from dark bronze
+// (oldest) to pale gold (newest). When a trace finishes, it pauses
 // briefly, then starts a new one with slightly different parameters.
 
 let one_line_sketch = function(p) {
@@ -35,13 +35,13 @@ let one_line_sketch = function(p) {
     p.createCanvas(700, 700);
     p.frameRate(30);
     p.noFill();
-    darkCol = p.color('#4A0E26');
-    lightCol = p.color('#FF8FC7');
+    darkCol = p.color('#433015');
+    lightCol = p.color('#f3d69b');
     params = randomParams();
   };
 
   p.draw = function() {
-    p.background('#170f18');
+    p.background('#12100d');
 
     if (t < tMax) {
       for (let i = 0; i < stepsPerFrame; i++) {

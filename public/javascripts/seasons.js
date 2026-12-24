@@ -1,23 +1,65 @@
 // Seasons: the gallery's pieces merged into one 3D scene. A recursive tree
 // grows in, cupped rose-curve flowers blossom on its tips and fade, a
 // harmonograph ribbon winds around it, soft clouds drift behind, and
-// motes fall through the air - all recolored as the palette cycles
-// spring -> summer -> autumn -> winter.
+// motes fall through stage haze and beams of light - all recolored as the
+// palette cycles spring -> summer -> autumn -> winter.
 
 let seasons_sketch = function(p) {
+  // spring: warm-white silk; summer: gold and ochre; autumn: rust and bronze;
+  // winter: raw concrete, ice and violet
   const SEASONS = [
-    { bg: '#1b1420', colors: ['#f7b8d6', '#ff8fc7', '#c9e4a6', '#fff1c1', '#e58fb5'] },
-    { bg: '#1c1216', colors: ['#ffb347', '#ff6f61', '#ffd56b', '#4fc1a6', '#e94f7a'] },
-    { bg: '#1d120e', colors: ['#e8902c', '#c2410c', '#d9a441', '#8c1844', '#f2c14e'] },
-    { bg: '#12131d', colors: ['#c9d8f0', '#8fa9d6', '#eef1f7', '#9b7fb8', '#6b7fb8'] },
+    { bg: '#0e0c0a', haze: '#5a4a36', colors: ['#fff1dc', '#f6dcae', '#e9c27a', '#fffaf0', '#d8b98a'] },
+    { bg: '#120d07', haze: '#6e4a1c', colors: ['#e0a74a', '#f2c879', '#c8892e', '#fff1dc', '#b5762a'] },
+    { bg: '#120a06', haze: '#5c2e12', colors: ['#c2621c', '#a8461a', '#d9a441', '#6b3a14', '#e8902c'] },
+    { bg: '#0b0b10', haze: '#3c3550', colors: ['#cfd2d6', '#8c8a85', '#eef0f2', '#7d5fc9', '#4d3a8c'] },
   ];
+
+  // Stage haze behind the scene: a dark room, a band of fog low down, and
+  // three soft beams of light falling from above, all tinted by the season.
+  const HAZE_VERT = `
+attribute vec3 aPosition;
+varying vec2 vUv;
+void main() {
+  vUv = vec2(aPosition.x, 1.0 - aPosition.y);
+  gl_Position = vec4(aPosition.xy * 2.0 - 1.0, 0.0, 1.0);
+}`;
+  const HAZE_FRAG = `
+precision highp float;
+varying vec2 vUv;
+uniform vec3 uBg;
+uniform vec3 uHaze;
+uniform float uTime;
+float hash(vec2 q) { return fract(sin(dot(q, vec2(127.1, 311.7))) * 43758.5453); }
+float noise(vec2 q) {
+  vec2 i = floor(q), f = fract(q);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
+}
+float beam(vec2 uv, float x0, float slope, float width) {
+  float x = x0 + (uv.y) * slope;
+  float d = (uv.x - x) / width;
+  return exp(-d * d) * smoothstep(1.05, 0.1, uv.y);
+}
+void main() {
+  vec2 uv = vUv;
+  float fog = noise(vec2(uv.x * 3.0 + uTime * 0.03, uv.y * 6.0)) * 0.6 + noise(uv * 9.0 - uTime * 0.02) * 0.4;
+  float band = smoothstep(0.45, 0.85, uv.y) * smoothstep(1.1, 0.75, uv.y);
+  float rays = beam(uv, 0.22, 0.18, 0.06) + beam(uv, 0.5, -0.05, 0.09) + beam(uv, 0.78, -0.2, 0.05);
+  rays *= 0.6 + 0.4 * noise(vec2(uv.x * 14.0, uTime * 0.2));
+  vec3 col = uBg;
+  col += uHaze * band * (0.35 + 0.65 * fog) * 1.4;
+  col += uHaze * rays * (0.5 + 0.5 * fog) * 1.5;
+  col *= 1.0 - 0.35 * pow(abs(uv.x - 0.5) * 2.0, 2.0);
+  gl_FragColor = vec4(col, 1.0);
+}`;
+  let hazeShader, hazes;
   const SEASON_FRAMES = 540;
   const BLEND_START = 0.7;
   const MAX_DEPTH = 7;
   const BLOOM_COUNT = 70;
   const MOTE_COUNT = 140;
   const MOTE_FALL = [0.35, -0.25, 0.9, 0.5];
-  const TRUNK = [43, 20, 24];
+  const TRUNK = [30, 25, 21];
 
   let palettes, bgs;
   let byDepth = [];
@@ -132,16 +174,16 @@ let seasons_sketch = function(p) {
   }
 
   function drawClouds(s) {
-    const c = lerp3(seasonColor(s, 3), [255, 255, 255], 0.35);
+    const c = lerp3(seasonColor(s, 3), lerp3(hazes[s.idx], hazes[s.next], s.blend), 0.5);
     p.push();
     p.translate(0, 0, -420);
     for (const cl of clouds) {
       cl.x += cl.speed;
       if (cl.x > 700) cl.x = -700;
       const wobble = 20 * (p.noise(cl.seed, p.frameCount * 0.004) - 0.5);
-      for (let i = 0; i < 4; i++) {
-        const k = 1 - i * 0.2;
-        p.fill(c[0], c[1], c[2], 14);
+      for (let i = 0; i < 9; i++) {
+        const k = 1 - i * 0.1;
+        p.fill(c[0], c[1], c[2], 5);
         p.ellipse(cl.x + wobble, cl.y, cl.w * k, cl.h * k, 24);
       }
     }
@@ -229,6 +271,8 @@ let seasons_sketch = function(p) {
 
     palettes = SEASONS.map(s => s.colors.map(h => p.color(h).levels.slice(0, 3)));
     bgs = SEASONS.map(s => p.color(s.bg).levels.slice(0, 3));
+    hazes = SEASONS.map(s => p.color(s.haze).levels.slice(0, 3));
+    hazeShader = p.createShader(HAZE_VERT, HAZE_FRAG);
 
     for (let d = 0; d <= MAX_DEPTH; d++) byDepth.push([]);
     growTree([0, 300, 0], [0, -1, 0], 128, 0);
@@ -264,6 +308,15 @@ let seasons_sketch = function(p) {
     p.background(bg[0], bg[1], bg[2]);
     // Depth test off so the fading, translucent layers blend in draw order.
     p.drawingContext.disable(p.drawingContext.DEPTH_TEST);
+
+    const hz = lerp3(hazes[s.idx], hazes[s.next], s.blend);
+    p.shader(hazeShader);
+    hazeShader.setUniform('uBg', bg.map(v => v / 255));
+    hazeShader.setUniform('uHaze', hz.map(v => v / 255));
+    hazeShader.setUniform('uTime', p.frameCount / 30);
+    p.noStroke();
+    p.rect(0, 0, p.width, p.height);
+    p.resetShader();
 
     growth = Math.min(1, growth + 1 / 150);
 

@@ -6,9 +6,9 @@
 let genuary_day21 = function(p) {
   const M = 200, COLS = 4, ROWS = 3;
   const CREAM = [243, 233, 226];
-  const INK = [23, 15, 24];
-  const FG = [[107, 16, 48], [214, 64, 120], [255, 179, 212], INK];
-  const BG = [CREAM, CREAM, CREAM, [255, 179, 212], [107, 16, 48]];
+  const INK = [18, 16, 13];
+  const FG = [[97, 69, 26], [198, 155, 80], [247, 228, 187], INK];
+  const BG = [CREAM, CREAM, CREAM, [247, 228, 187], [97, 69, 26]];
   const CYCLE = 300;
   let mods = [];
 

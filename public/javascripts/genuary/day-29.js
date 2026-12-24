@@ -73,7 +73,7 @@ let genuary_day29 = function(p) {
   };
 
   p.draw = function() {
-    p.background('#170f18');
+    p.background('#12100d');
     if (solvedAt < 0 && p.frameCount % GEN_EVERY === 0) generation();
     best = pop.reduce((a, b) => (b.f > a.f ? b : a));
     if (solvedAt < 0 && (best.f > 0.97 || gen > 500)) solvedAt = p.frameCount;
@@ -83,23 +83,23 @@ let genuary_day29 = function(p) {
     p.translate(400, 290);
     // target, as a faint dotted ghost
     p.noStroke();
-    p.fill(255, 198, 222, 90);
+    p.fill(249, 235, 204, 90);
     for (let i = 0; i < SAMPLES; i += 2) {
       const th = (i / SAMPLES) * p.TWO_PI;
       const rr = r(target, th);
       p.circle(rr * Math.cos(th), rr * Math.sin(th), 2.5);
     }
     p.noFill();
-    p.stroke(163, 33, 86, 45);
+    p.stroke(149, 110, 47, 45);
     p.strokeWeight(1);
     for (const c of pop) curve(c.g);
-    p.stroke(255, 179, 212);
+    p.stroke(247, 228, 187);
     p.strokeWeight(2);
     curve(best.g);
     p.pop();
 
     p.noStroke();
-    p.fill(255, 179, 212);
+    p.fill(247, 228, 187);
     p.textFont('Inter, sans-serif');
     p.textSize(13);
     p.textAlign(p.LEFT, p.CENTER);

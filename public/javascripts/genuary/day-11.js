@@ -21,7 +21,7 @@ let genuary_day11 = function(p) {
   };
 
   p.draw = function() {
-    p.background('#170f18');
+    p.background('#12100d');
     const f = p.frameCount % (TYPE + HOLD + FADE);
     const typed = Math.min(total, Math.floor((total * f) / TYPE));
     const fade = f > TYPE + HOLD ? 1 - (f - TYPE - HOLD) / FADE : 1;
@@ -34,12 +34,12 @@ let genuary_day11 = function(p) {
       const glow = f > TYPE ? 0.5 + 0.5 * Math.sin(p.frameCount * 0.06 - i * 0.35) : 0.35;
       const isComment = lines[i].trim().startsWith('//');
       const a = (isComment ? 120 : 235) * fade;
-      p.fill(163 + 92 * glow, 33 + 146 * glow, 86 + 126 * glow, a);
+      p.fill(149 + 98 * glow, 110 + 118 * glow, 47 + 140 * glow, a);
       const text = lines[i].substring(0, shown);
       p.text(text, 40, top + i * LH);
       if (shown < lines[i].length || typed === total) {
         if (Math.floor(p.frameCount / 15) % 2 === 0) {
-          p.fill(255, 179, 212, 255 * fade);
+          p.fill(247, 228, 187, 255 * fade);
           p.rect(40 + p.textWidth(text) + 1, top + i * LH - 9, 6, 11);
         }
         if (typed < total) break;

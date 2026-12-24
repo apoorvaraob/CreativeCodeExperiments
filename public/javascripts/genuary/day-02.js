@@ -54,13 +54,13 @@ let genuary_day02 = function(p) {
   };
 
   p.draw = function() {
-    p.background('#170f18');
+    p.background('#12100d');
     const b = pose(p.frameCount);
 
     trail.push([b.x, b.y]);
     if (trail.length > 36) trail.shift();
 
-    p.stroke(255, 143, 199, 60);
+    p.stroke(243, 214, 155, 60);
     p.strokeWeight(1.5);
     p.line(60, GROUND, 740, GROUND);
 
@@ -70,7 +70,7 @@ let genuary_day02 = function(p) {
     p.ellipse(b.x, GROUND + 4, 2 * R * (1.1 - Math.min(0.6, lift / 400)), 12);
 
     for (let i = 0; i < trail.length; i++) {
-      p.fill(255, 143, 199, (i / trail.length) * 90);
+      p.fill(243, 214, 155, (i / trail.length) * 90);
       p.circle(trail[i][0], trail[i][1], 4);
     }
 
@@ -93,14 +93,14 @@ let genuary_day02 = function(p) {
     p.translate(b.x, b.y);
     p.rotate(b.ang);
     p.scale(b.sx, b.sy);
-    p.fill('#d8417f');
+    p.fill('#c79d52');
     p.circle(0, 0, R * 2);
-    p.fill(255, 190, 220, 160);
+    p.fill(248, 232, 197, 160);
     p.circle(-10, -12, 16);
     p.pop();
 
     p.noFill();
-    p.stroke('#ff8fc7');
+    p.stroke('#f3d69b');
     for (let i = 1; i < hair.length; i++) {
       p.strokeWeight(4 - i * 0.5);
       p.line(hair[i - 1][0], hair[i - 1][1], hair[i][0], hair[i][1]);
@@ -112,11 +112,11 @@ let genuary_day02 = function(p) {
       const ey = b.y - 6;
       p.fill(255);
       p.ellipse(ex, ey, 11, 13 * Math.max(0.3, b.sy));
-      p.fill(23, 15, 24);
+      p.fill(18, 16, 13);
       p.circle(ex + b.dir * 2, ey, 5);
     }
 
-    p.fill(255, 209, 227, 170);
+    p.fill(250, 239, 214, 170);
     p.textSize(14);
     p.textAlign(p.CENTER);
     p.text(b.label, p.width / 2, GROUND + 80);

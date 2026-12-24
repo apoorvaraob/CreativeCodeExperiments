@@ -83,7 +83,7 @@ let genuary_day25 = function(p) {
   };
 
   p.draw = function() {
-    p.background('#170f18');
+    p.background('#12100d');
     if (fadeStart < 0) {
       step();
       step();
@@ -96,8 +96,8 @@ let genuary_day25 = function(p) {
       if (u >= 1) seed();
     }
     p.translate(400, 300);
-    p.fill(107, 16, 48, 255 * alpha);
-    p.stroke(255, 179, 212, 255 * alpha);
+    p.fill(97, 69, 26, 255 * alpha);
+    p.stroke(247, 228, 187, 255 * alpha);
     p.strokeWeight(1.6);
     p.beginShape();
     for (let i = 0; i < xs.length; i++) p.vertex(xs[i], ys[i]);

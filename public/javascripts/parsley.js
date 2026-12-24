@@ -19,12 +19,12 @@ p.setup = function(){
   //p.createCanvas(p.displayWidth, p.displayHeight);
   p.createCanvas(800,500)
   p.frameRate(10);
-  trunkColor = p.color('#3B0A20');
-  tipColor = p.color('#FF8FC7');
+  trunkColor = p.color('#36260f');
+  tipColor = p.color('#f3d69b');
 }
 
 p.draw = function(){
-  p.background('#170f18');
+  p.background('#12100d');
 
   // Convert it to an animation
   theta = p.map(p.random(p.width/3),0,p.width,0,p.PI/2);

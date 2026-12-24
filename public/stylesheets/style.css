@@ -1,10 +1,10 @@
 :root {
-  --bg: #faf8f5;
-  --text: #171217;
-  --text-muted: #8a8089;
+  --bg: #f7f4ee;
+  --text: #12100e;
+  --text-muted: #8a847b;
   --line: rgba(23, 18, 23, 0.12);
-  --accent: #a32156;
-  --thumb-bg: #15101a;
+  --accent: #956e2f;
+  --thumb-bg: #0d0b09;
   --mat: #ffffff;
   --frame-shadow: 0 24px 48px -24px rgba(23, 18, 23, 0.3), 0 2px 8px rgba(23, 18, 23, 0.06);
   --gilt:
@@ -329,7 +329,7 @@ a {
   transform: translateX(-50%) rotate(45deg);
   border: 2px solid #3d2a05;
   background:
-    radial-gradient(circle at 38% 38%, #ffd1dc 0 2px, #e0115f 7px, #7a0030 13px, transparent 14px),
+    radial-gradient(circle at 38% 38%, #faefd6 0 2px, #c98d28 7px, #6d460d 13px, transparent 14px),
     linear-gradient(135deg, #fff3b0, #b8860b 45%, #f6d365 60%, #5a3d06);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
 }
@@ -398,4 +398,52 @@ a {
   padding: 2rem 1.5rem 3.5rem;
   font-size: 0.75rem;
   color: var(--text-muted);
+}
+
+/* finishing layers: vignette and film grain over every piece */
+
+.work-thumb-inner,
+.canvas-frame-inner {
+  position: relative;
+}
+
+.work-thumb-inner::before,
+.canvas-frame-inner::before,
+.work-thumb-inner::after,
+.canvas-frame-inner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.work-thumb-inner::before,
+.canvas-frame-inner::before {
+  background: radial-gradient(ellipse 75% 70% at 50% 48%, transparent 55%, rgba(6, 4, 2, 0.42) 100%);
+}
+
+.work-thumb-inner::after,
+.canvas-frame-inner::after {
+  inset: -40px;
+  opacity: 0.2;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.9s steps(6) infinite;
+}
+
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-18px, 12px); }
+  40% { transform: translate(14px, -20px); }
+  60% { transform: translate(-10px, -8px); }
+  80% { transform: translate(20px, 16px); }
+  100% { transform: translate(0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-thumb-inner::after,
+  .canvas-frame-inner::after {
+    animation: none;
+  }
 }

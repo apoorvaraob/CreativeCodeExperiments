@@ -16,9 +16,9 @@ let genuary_day05 = function(p) {
   const UNIT = 17;
   const CYCLE = 330;
   const PASSES = [
-    { weight: 16, alpha: 25, color: [216, 65, 127] },
-    { weight: 8, alpha: 70, color: [255, 143, 199] },
-    { weight: 3, alpha: 255, color: [255, 224, 236] },
+    { weight: 16, alpha: 25, color: [199, 157, 82] },
+    { weight: 8, alpha: 70, color: [243, 214, 155] },
+    { weight: 3, alpha: 255, color: [252, 244, 227] },
   ];
   let strokes = [];
   let total = 0;
@@ -42,7 +42,7 @@ let genuary_day05 = function(p) {
   };
 
   p.draw = function() {
-    p.background('#170f18');
+    p.background('#12100d');
     const f = p.frameCount % CYCLE;
     const progress = f < 180 ? easeInOut(f / 180) : 1;
     const fade = f < 270 ? 1 : 1 - (f - 270) / 60;
@@ -85,9 +85,9 @@ let genuary_day05 = function(p) {
 
     if (progress < 1 && pen) {
       p.noStroke();
-      p.fill(255, 143, 199, 60);
+      p.fill(243, 214, 155, 60);
       p.circle(pen[0], pen[1], 26);
-      p.fill(255, 240, 246);
+      p.fill(253, 250, 242);
       p.circle(pen[0], pen[1], 8);
     }
   };

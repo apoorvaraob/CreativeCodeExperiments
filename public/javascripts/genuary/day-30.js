@@ -20,15 +20,15 @@ let genuary_day30 = function(p) {
   };
 
   function base(t) {
-    g.background(23, 15, 24);
+    g.background(18, 16, 13);
     g.noFill();
-    g.stroke(74, 14, 38);
+    g.stroke(67, 48, 21);
     g.strokeWeight(2);
     for (let y = 20; y < H; y += 40) g.line(0, y, W, y);
     g.push();
     g.translate(W / 2, H / 2);
     g.rotate(t * 0.2);
-    const cols = [[163, 33, 86], [226, 69, 123], [255, 179, 212]];
+    const cols = [[149, 110, 47], [209, 165, 86], [247, 228, 187]];
     for (let k = 0; k < 3; k++) {
       g.stroke(...cols[k]);
       g.strokeWeight(3 - k * 0.6);
@@ -41,7 +41,7 @@ let genuary_day30 = function(p) {
       g.endShape();
     }
     g.noStroke();
-    g.fill(255, 198, 222);
+    g.fill(249, 235, 204);
     g.circle(0, 0, 26);
     g.pop();
   }
@@ -84,9 +84,9 @@ let genuary_day30 = function(p) {
     p.updatePixels();
 
     p.noStroke();
-    p.fill(23, 15, 24, 200);
+    p.fill(18, 16, 13, 200);
     p.rect(20, 556, 170, 28, 14);
-    p.fill(255, 179, 212);
+    p.fill(247, 228, 187);
     p.textFont('monospace');
     p.textSize(12);
     p.textAlign(p.LEFT, p.CENTER);

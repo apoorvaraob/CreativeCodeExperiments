@@ -7,7 +7,7 @@ let genuary_day19 = function(p) {
   const N = 16, PX = 24;
   const LIFE = 210, MORPH = 48;
   // 0 empty, 1 outline, 2 body, 3 highlight, 4 eye, 5 shade
-  const COLORS = [null, [163, 33, 86], [226, 69, 123], [255, 179, 212], [23, 15, 24], [122, 20, 60]];
+  const COLORS = [null, [149, 110, 47], [209, 165, 86], [247, 228, 187], [18, 16, 13], [111, 79, 31]];
   let current = null, previous = null, rank = [], born = 0;
   const history = [];
 
@@ -90,7 +90,7 @@ let genuary_day19 = function(p) {
 
   p.draw = function() {
     if ((p.frameCount - born) >= LIFE) newCreature();
-    p.background('#170f18');
+    p.background('#12100d');
 
     const age = p.frameCount - born;
     const shown = Math.floor((Math.min(1, age / MORPH)) * N * N);
@@ -100,7 +100,7 @@ let genuary_day19 = function(p) {
     const oy = 265 - (N * PX) / 2 + bob;
 
     // soft floor shadow
-    p.fill(74, 14, 38, 120);
+    p.fill(67, 48, 21, 120);
     p.ellipse(400, 470, 260 - bob * 4, 20);
 
     for (let y = 0; y < N; y++) {

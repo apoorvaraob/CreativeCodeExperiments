@@ -1,7 +1,9 @@
 // Genuary Day 31: "GLSL day (shaders)"
 // Everything here is computed per pixel on the GPU by a fragment shader:
-// layered fractal noise is warped through itself (domain warping), mapped to
-// the series palette, and crossed by a five-petal rose that the noise bends.
+// a sheet of silk hangs in a dark room. Its folds are a height field of
+// warped fractal noise; normals from that field are lit by a key light,
+// a soft sheen and a warm glow passing through the thin cloth from behind.
+// A five-petal rose, the motif of this collection, is stitched in gold.
 
 let genuary_day31 = function(p) {
   const VERT = `
@@ -13,7 +15,7 @@ void main() {
 }`;
 
   const FRAG = `
-precision mediump float;
+precision highp float;
 uniform vec2 uRes;
 uniform float uTime;
 
@@ -26,34 +28,74 @@ float noise(vec2 q) {
 }
 float fbm(vec2 q) {
   float v = 0.0, a = 0.5;
-  for (int i = 0; i < 5; i++) { v += a * noise(q); q = q * 2.03 + vec2(1.7, 9.2); a *= 0.5; }
+  for (int i = 0; i < 4; i++) { v += a * noise(q); q = q * 2.03 + vec2(1.7, 9.2); a *= 0.5; }
   return v;
 }
 
+// height of the cloth: long vertical folds, bent by a slow warp
+float H(vec2 q, float t) {
+  float w = fbm(q * vec2(0.7, 0.4) + vec2(t * 0.5, -t * 0.2));
+  float folds = sin(q.x * 5.0 + w * 2.6 + sin(q.y * 1.2 + t) * 0.9);
+  float fine = sin(q.x * 13.0 + w * 4.0 + q.y * 0.8) * 0.18;
+  return folds * 0.7 + fine + fbm(q * 2.2 + w - t * 0.2) * 0.25;
+}
+
+vec3 aces(vec3 x) { return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }
+
 void main() {
-  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
-  float t = uTime * 0.15;
-  vec2 q = vec2(fbm(uv * 3.0 + t), fbm(uv * 3.0 - t + 5.2));
-  vec2 w = vec2(fbm(uv * 3.0 + 4.0 * q + vec2(1.7, 9.2) + 1.3 * t),
-                fbm(uv * 3.0 + 4.0 * q + vec2(8.3, 2.8) - t));
-  float f = fbm(uv * 3.0 + 4.0 * w);
+  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;   // y up
+  float t = uTime * 0.12;
 
-  float r = length(uv);
-  float a = atan(uv.y, uv.x) + 0.2 * uTime * 0.15;
-  float petals = abs(cos(2.5 * (a + 0.5 * f)));
-  float d = abs(r - 0.36 * petals - 0.08 * f);
-  float rose = smoothstep(0.012, 0.0, d);
-  float glow = exp(-d * 28.0);
+  // the sheet: a billowing top edge, a waving hem and soft sides
+  float top = 0.40 + 0.03 * sin(uv.x * 3.0 + t * 2.0);
+  float hem = -0.30 + 0.06 * sin(uv.x * 4.0 - t * 2.5) + 0.03 * sin(uv.x * 9.0 + t * 3.0);
+  float side = 0.60 + 0.04 * sin(uv.y * 5.0 + t * 2.0);
+  float mask = smoothstep(top + 0.006, top - 0.006, uv.y)
+             * smoothstep(hem - 0.008, hem + 0.008, uv.y)
+             * smoothstep(side + 0.006, side - 0.006, abs(uv.x));
 
-  vec3 c0 = vec3(0.090, 0.059, 0.094);
-  vec3 c1 = vec3(0.420, 0.063, 0.188);
-  vec3 c2 = vec3(0.886, 0.271, 0.482);
-  vec3 c3 = vec3(1.000, 0.702, 0.831);
-  vec3 col = mix(c0, c1, smoothstep(0.25, 0.65, f));
-  col = mix(col, c2, smoothstep(0.55, 0.9, f * f * 1.5 + 0.35 * length(q)));
-  col = mix(col, c3, smoothstep(0.7, 1.0, w.x * f * 1.9));
-  col += c3 * (0.8 * rose + 0.25 * glow);
-  col *= 1.0 - 0.6 * r * r;
+  vec2 q = uv * vec2(3.2, 2.0);
+  float h = H(q, t);
+  float e = 0.003;
+  float hx = H(q + vec2(e, 0.0), t) - h;
+  float hy = H(q + vec2(0.0, e), t) - h;
+  vec3 N = normalize(vec3(-hx / e * 0.22, -hy / e * 0.22, 1.0));
+  vec3 V = vec3(0.0, 0.0, 1.0);
+  vec3 L = normalize(vec3(-0.45, 0.55, 0.7));
+
+  float diff = max(dot(N, L), 0.0);
+  float spec = pow(max(dot(reflect(-L, N), V), 0.0), 40.0);
+  float sheen = pow(1.0 - max(dot(N, V), 0.0), 2.5);
+  float back = smoothstep(hem, top, uv.y) * (0.5 + 0.5 * (1.0 - diff));   // light through the cloth
+
+  // linear colours: deep umber in the folds, warm ivory where the light lands
+  vec3 lit = vec3(0.78, 0.62, 0.42);
+  vec3 shade = vec3(0.035, 0.018, 0.006);
+  vec3 cloth = mix(shade, lit, pow(diff, 1.6));
+  cloth += vec3(0.9, 0.7, 0.45) * spec * 0.25;
+  cloth += vec3(0.6, 0.42, 0.2) * sheen * 0.25;
+  cloth += vec3(0.55, 0.36, 0.16) * back * 0.12;
+
+  // a gold rose stitched into the cloth, riding on its folds
+  vec2 ruv = uv - vec2(0.0, 0.05) + N.xy * 0.02;
+  float r = length(ruv);
+  float a = atan(ruv.y, ruv.x) + t * 0.3;
+  float d = abs(r - 0.17 * abs(cos(2.5 * a)) - 0.02);
+  float thread = smoothstep(0.006, 0.0, d);
+  cloth = mix(cloth, vec3(0.72, 0.42, 0.10) * (0.3 + 0.9 * diff) + spec * 0.5, thread * 0.85);
+
+  // the dark room: a glow behind the sheet and its reflection on the floor
+  vec3 bg = vec3(0.012, 0.010, 0.008);
+  bg += vec3(0.30, 0.20, 0.10) * exp(-pow(length(uv - vec2(0.0, 0.08)), 2.0) * 4.0) * 0.6;
+  float floorY = -0.36;
+  if (uv.y < floorY) {
+    float refl = exp(-abs(uv.y - floorY) * 14.0) * smoothstep(side + 0.1, 0.0, abs(uv.x));
+    bg += vec3(0.55, 0.40, 0.22) * refl * 0.35;
+  }
+
+  vec3 col = mix(bg, cloth, mask);
+  col = aces(col * 0.95);
+  col = pow(col, vec3(1.0 / 2.2));
   gl_FragColor = vec4(col, 1.0);
 }`;
 
