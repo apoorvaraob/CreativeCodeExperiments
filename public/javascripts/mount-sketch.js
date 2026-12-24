@@ -44,7 +44,7 @@ function addBloom(instance, strength) {
 // pieces that already light themselves in a shader get a little.
 const BLOOM = {
   genuary_day12: 0.2,
-  genuary_day13: 0.25,
+  genuary_day13: 0.12,
   genuary_day21: 0,
   genuary_day22: 0,
   genuary_day31: 0.35,
