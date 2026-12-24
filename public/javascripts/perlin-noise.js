@@ -2,7 +2,7 @@
 let perlin_sketch = function(perlin) {
 
   var t;
-  const bgColor = '#170f18';
+  const bgColor = '#12100d';
 
   perlin.setup = function(){
     perlin.createCanvas(800, 300);
@@ -26,7 +26,7 @@ let perlin_sketch = function(perlin) {
   perlin.draw = function(){
 
     perlin.noStroke();
-    cloudColor = perlin.color('#f7b8d6');
+    cloudColor = perlin.color('#f0e0bf');
     cloudColor.setAlpha(120);
     perlin.fill(cloudColor);
     perlin.beginShape();

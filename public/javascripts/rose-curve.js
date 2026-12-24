@@ -1,9 +1,9 @@
 // Polar rose curves: r = sin(n * theta)
-// Several layered roses in shades of dark pink, slowly morphing petal count.
+// Several layered roses in shades of bronze and gold, slowly morphing petal count.
 
 let rose_sketch = function(p) {
   let n = 2;
-  const palette = ['#2B0714', '#4A0E26', '#6B1332', '#8C1844', '#A32156'];
+  const palette = ['#181410', '#433015', '#61461d', '#7f5c25', '#956e2f'];
 
   p.setup = function() {
     p.createCanvas(600, 600);
@@ -12,7 +12,7 @@ let rose_sketch = function(p) {
   }
 
   p.draw = function() {
-    p.background('#170f18');
+    p.background('#12100d');
     p.translate(p.width / 2, p.height / 2);
 
     const maxRadius = p.width * 0.42;

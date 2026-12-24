@@ -31,7 +31,7 @@ let genuary_day17 = function(p) {
   function motif(S, t) {
     const s = S * 0.8;
     p.noFill();
-    p.stroke(226, 69, 123);
+    p.stroke(209, 165, 86);
     p.strokeWeight(3);
     p.bezier(
       0.12 * s, 0.05 * s,
@@ -40,15 +40,15 @@ let genuary_day17 = function(p) {
       0.85 * s, 0.3 * s
     );
     p.noStroke();
-    p.fill(255, 179, 212);
+    p.fill(247, 228, 187);
     p.circle((0.55 + 0.1 * Math.sin(t * 1.3)) * s, 0.2 * s, (0.16 + 0.06 * Math.sin(t * 2)) * s);
-    p.fill(163, 33, 86);
+    p.fill(149, 110, 47);
     const r = 0.5 + 0.3 * Math.sin(t * 0.9);
     p.triangle(0.2 * s, 0.25 * s, (0.2 + 0.18 * r) * s, 0.22 * s, 0.28 * s, 0.42 * s);
   }
 
   p.draw = function() {
-    p.background('#170f18');
+    p.background('#12100d');
     const gi = Math.floor(p.frameCount / DURATION) % GROUPS.length;
     const f = p.frameCount % DURATION;
     const G = GROUPS[gi];
@@ -77,14 +77,14 @@ let genuary_day17 = function(p) {
     else if (f > DURATION - FADE) fade = (f - (DURATION - FADE)) / FADE;
     if (fade > 0) {
       p.noStroke();
-      p.fill(23, 15, 24, 255 * fade);
+      p.fill(18, 16, 13, 255 * fade);
       p.rect(0, 0, p.width, p.height);
     }
 
     p.noStroke();
-    p.fill(23, 15, 24, 230);
+    p.fill(18, 16, 13, 230);
     p.rect(24, 548, 74, 28, 14);
-    p.fill(255, 179, 212);
+    p.fill(247, 228, 187);
     p.textFont('Inter, sans-serif');
     p.textSize(14);
     p.textAlign(p.CENTER, p.CENTER);

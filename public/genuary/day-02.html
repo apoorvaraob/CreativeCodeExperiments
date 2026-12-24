@@ -11,6 +11,7 @@
     />
     <link rel="stylesheet" href="../stylesheets/style.css" />
     <script src="https://cdn.jsdelivr.net/npm/p5@1.1.9/lib/p5.js"></script>
+    <script src="../javascripts/mount-sketch.js"></script>
     <script src="../javascripts/genuary/day-02.js"></script>
   </head>
   <body>
@@ -28,7 +29,7 @@
       <p class="piece-medium">p5.js, real-time generative animation, 800 × 600 px</p>
       <div class="canvas-frame"><div class="canvas-frame-inner" id="day-02"></div></div>
       <p class="piece-desc">
-        In <em>The Illusion of Life</em> (1981), the Disney animators Ollie Johnston and Frank Thomas set out twelve principles for making drawn motion feel alive. This study puts several of them to work on the simplest possible character: a pink ball with a curl of hair.
+        In <em>The Illusion of Life</em> (1981), the Disney animators Ollie Johnston and Frank Thomas set out twelve principles for making drawn motion feel alive. This study puts several of them to work on the simplest possible character: a gold ball with a curl of hair.
       </p>
       <p class="piece-desc">
         Before each jump the ball crouches in anticipation. In the air it travels along an arc, easing in and out of the motion and stretching with its speed. On landing it squashes and wobbles while its hair carries on a beat behind, the follow-through that makes weight believable. A shadow and the faint trace of its arc keep the staging clear, a caption names the principle at work, and the eyes are there for appeal.
@@ -45,7 +46,7 @@
     </footer>
 
     <script>
-      new p5(genuary_day02, 'day-02');
+      mountSketch(genuary_day02, 'day-02');
     </script>
   </body>
 </html>

@@ -14,7 +14,7 @@ let genuary_day18 = function(p) {
     { N: 'E', E: 'N', S: 'W', W: 'S' },
     { N: 'W', W: 'N', S: 'E', E: 'S' },
   ];
-  const COLORS = [[255, 179, 212], [226, 69, 123], [255, 140, 184]];
+  const COLORS = [[247, 228, 187], [209, 165, 86], [242, 213, 153]];
   let tiles = [], flipped = [], walkers = [];
 
   p.setup = function() {
@@ -68,7 +68,7 @@ let genuary_day18 = function(p) {
   }
 
   p.draw = function() {
-    p.background('#170f18');
+    p.background('#12100d');
 
     // flip a tile now and then, never one a traveler is inside
     if (p.random() < 0.4) {
@@ -84,7 +84,7 @@ let genuary_day18 = function(p) {
       for (let i = 0; i < COLS; i++) {
         const k = j * COLS + i;
         const age = Math.min(1, (p.frameCount - flipped[k]) / 30);
-        p.stroke(74 + 89 * (1 - age), 14 + 19 * (1 - age), 38 + 48 * (1 - age));
+        p.stroke(67 + 82 * (1 - age), 48 + 62 * (1 - age), 21 + 26 * (1 - age));
         p.strokeWeight(2);
         const x0 = i * S, y0 = j * S;
         if (tiles[k] === 0) {
@@ -112,7 +112,7 @@ let genuary_day18 = function(p) {
         p.noStroke();
         p.fill(w.col[0], w.col[1], w.col[2], 60);
         p.circle(head[0], head[1], 22);
-        p.fill(255, 235, 244);
+        p.fill(253, 248, 237);
         p.circle(head[0], head[1], 7);
         p.noFill();
       }

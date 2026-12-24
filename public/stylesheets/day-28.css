@@ -16,14 +16,14 @@
   grid-template-columns: repeat(12, 1fr);
   grid-template-rows: repeat(9, 1fr);
   padding: 3%;
-  background: #170f18;
+  background: #12100d;
   overflow: hidden;
 }
 
 .html-piece i {
   display: block;
   margin: 14%;
-  background: #e2457b;
+  background: #d1a556;
   animation: html-piece-morph 3.6s ease-in-out infinite;
   animation-delay: calc(var(--d) * -0.18s);
 }
@@ -33,18 +33,18 @@
   100% {
     transform: rotate(0deg) scale(0.3);
     border-radius: 50%;
-    background: #4a0e26;
+    background: #433015;
   }
   30% {
-    background: #a32156;
+    background: #956e2f;
   }
   50% {
     transform: rotate(180deg) scale(1);
     border-radius: 6%;
-    background: #ffb3d4;
+    background: #f7e4bb;
   }
   70% {
-    background: #e2457b;
+    background: #d1a556;
   }
 }
 

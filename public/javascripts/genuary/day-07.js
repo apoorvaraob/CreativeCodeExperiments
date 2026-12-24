@@ -20,7 +20,7 @@ let genuary_day07 = function(p) {
     g.clear();
     g.drawingContext.globalCompositeOperation = 'xor';
     g.noStroke();
-    g.fill(216, 65, 127);
+    g.fill(199, 157, 82);
 
     discs(400 + 170 * Math.cos(t), 300 + 90 * Math.sin(t * 1.3), 26);
     discs(400 + 170 * Math.cos(t + Math.PI), 300 + 90 * Math.sin(t * 1.3 + Math.PI), 26);
@@ -32,7 +32,7 @@ let genuary_day07 = function(p) {
     g.pop();
 
     g.drawingContext.globalCompositeOperation = 'source-over';
-    p.background('#170f18');
+    p.background('#12100d');
     p.image(g, 0, 0);
   };
 };

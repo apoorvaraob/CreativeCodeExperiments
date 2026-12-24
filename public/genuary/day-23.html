@@ -11,6 +11,7 @@
     />
     <link rel="stylesheet" href="../stylesheets/style.css" />
     <script src="https://cdn.jsdelivr.net/npm/p5@1.1.9/lib/p5.js"></script>
+    <script src="../javascripts/mount-sketch.js"></script>
     <script src="../javascripts/genuary/day-23.js"></script>
   </head>
   <body>
@@ -28,10 +29,10 @@
       <p class="piece-medium">p5.js, real-time generative animation, 800 × 600 px</p>
       <div class="canvas-frame"><div class="canvas-frame-inner" id="day-23"></div></div>
       <p class="piece-desc">
-        Six tinted panes of glass turn slowly in space, one behind another, each pierced with round holes.
+        Six panes of lit, frosted acrylic, in ivory, gold, ochre, concrete grey and one of violet, turn slowly in a dark room, one behind another, each pierced with round holes.
       </p>
       <p class="piece-desc">
-        The panes are multiplied onto the paper like colored gels, so wherever they overlap the tone deepens, and where holes line up the view passes straight through the stack to the paper behind. The color at any point records how many layers lie over it.
+        The panes add their light where they overlap, so the stack glows brighter where it is deep, and where holes line up the view passes straight through to the darkness behind. Every cut edge carries a fine line of light, as real acrylic does. The brightness at any point records how many layers lie over it.
       </p>
     </main>
 
@@ -45,7 +46,7 @@
     </footer>
 
     <script>
-      new p5(genuary_day23, 'day-23');
+      mountSketch(genuary_day23, 'day-23');
     </script>
   </body>
 </html>

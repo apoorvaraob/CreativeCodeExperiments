@@ -11,6 +11,7 @@
     />
     <link rel="stylesheet" href="../stylesheets/style.css" />
     <script src="https://cdn.jsdelivr.net/npm/p5@1.1.9/lib/p5.js"></script>
+    <script src="../javascripts/mount-sketch.js"></script>
     <script src="../javascripts/one-line.js"></script>
   </head>
   <body>
@@ -29,7 +30,7 @@
       <div class="canvas-frame"><div class="canvas-frame-inner" id="one-line"></div></div>
       <p class="piece-desc">
         A harmonograph-style curve: the entire image is a single, unbroken line, fading from dark
-        maroon to light pink as it winds across the canvas, then quietly restarting with new parameters.
+        bronze to pale gold as it winds across the canvas, then quietly restarting with new parameters.
       </p>
     </main>
 
@@ -43,7 +44,7 @@
     </footer>
 
     <script>
-      new p5(one_line_sketch, 'one-line');
+      mountSketch(one_line_sketch, 'one-line');
     </script>
   </body>
 </html>

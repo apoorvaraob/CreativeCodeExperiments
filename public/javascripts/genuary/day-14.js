@@ -8,8 +8,8 @@ let genuary_day14 = function(p) {
   const COUNT = 18;
   const CYCLE = 480;
   const PALETTE = [
-    [74, 14, 38], [107, 16, 48], [163, 33, 86],
-    [214, 64, 120], [255, 140, 184], [255, 198, 222],
+    [67, 48, 21], [97, 69, 26], [149, 110, 47],
+    [198, 155, 80], [242, 213, 153], [249, 235, 204],
   ];
   let pieces = [];
 
@@ -52,11 +52,11 @@ let genuary_day14 = function(p) {
   p.draw = function() {
     const f = p.frameCount % CYCLE;
     if (f === 0) build();
-    p.background('#170f18');
+    p.background('#12100d');
 
     // faint outline of the target
     p.noFill();
-    p.stroke(74, 14, 38);
+    p.stroke(67, 48, 21);
     p.strokeWeight(1);
     p.rect(X0, Y0, W, H);
 
@@ -92,7 +92,7 @@ let genuary_day14 = function(p) {
       p.scale(s);
       p.fill(pc.col[0], pc.col[1], pc.col[2], 255 * a);
       if (seam > 0.05) {
-        p.stroke(23, 15, 24, 255 * a);
+        p.stroke(18, 16, 13, 255 * a);
         p.strokeWeight(seam);
       } else {
         p.noStroke();

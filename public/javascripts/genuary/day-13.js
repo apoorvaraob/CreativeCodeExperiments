@@ -31,7 +31,7 @@ let genuary_day13 = function(p) {
     const x2 = x + Math.cos(a) * len;
     const y2 = y + Math.sin(a) * len;
     const k = 1 - depth / 5;
-    p.stroke(107 + 148 * k, 16 + 163 * k, 48 + 164 * k, 210);
+    p.stroke(97 + 150 * k, 69 + 159 * k, 26 + 161 * k, 210);
     p.strokeWeight(0.8 + depth * 0.5);
     p.line(x, y, x2, y2);
     if (depth > 0) {
@@ -46,7 +46,7 @@ let genuary_day13 = function(p) {
     p.scale(1, sy);
     p.rotate(rot);
     p.noFill();
-    p.stroke(226, 69, 123);
+    p.stroke(209, 165, 86);
     p.strokeWeight(1.4);
     p.beginShape();
     for (let i = 0; i <= 160; i++) {
@@ -56,13 +56,13 @@ let genuary_day13 = function(p) {
     }
     p.endShape();
     p.noStroke();
-    p.fill(255, 179, 212);
+    p.fill(247, 228, 187);
     p.circle(0, 0, 7);
     p.pop();
   }
 
   p.draw = function() {
-    p.background('#170f18');
+    p.background('#12100d');
     const t = p.frameCount * 0.01;
 
     // drifting motes
@@ -71,13 +71,13 @@ let genuary_day13 = function(p) {
       m.y -= m.s;
       m.x += (p.noise(m.y * 0.01, t) - 0.5) * 0.6;
       if (m.y < -5) { m.y = 605; m.x = p.random(800); }
-      p.fill(226, 69, 123, 50);
+      p.fill(209, 165, 86, 50);
       p.circle(m.x, m.y, m.r);
     }
 
     // neck and shoulders
     p.noFill();
-    p.stroke(163, 33, 86);
+    p.stroke(149, 110, 47);
     p.strokeWeight(1.6);
     p.line(CX - 36, CY + 150, CX - 40, CY + 215);
     p.line(CX + 36, CY + 150, CX + 40, CY + 215);
@@ -86,7 +86,7 @@ let genuary_day13 = function(p) {
 
     // head outline as a few wavering contours
     for (let c = 0; c < 5; c++) {
-      p.stroke(226, 69, 123, 230 - c * 45);
+      p.stroke(209, 165, 86, 230 - c * 45);
       p.strokeWeight(c === 0 ? 1.8 : 1);
       p.beginShape();
       for (let s = 0; s < 120; s++) {
@@ -106,7 +106,7 @@ let genuary_day13 = function(p) {
 
     // cheeks
     p.noStroke();
-    p.fill(226, 69, 123, 40);
+    p.fill(209, 165, 86, 40);
     p.circle(CX - 78, CY + 55, 54);
     p.circle(CX + 78, CY + 55, 54);
 
@@ -118,18 +118,18 @@ let genuary_day13 = function(p) {
 
     // brows
     p.noFill();
-    p.stroke(255, 179, 212, 200);
+    p.stroke(247, 228, 187, 200);
     p.strokeWeight(1.6);
     p.arc(CX - 55, CY - 34, 56, 20, p.PI + 0.4, p.TWO_PI - 0.4);
     p.arc(CX + 55, CY - 34, 56, 20, p.PI + 0.4, p.TWO_PI - 0.4);
 
     // nose
-    p.stroke(226, 69, 123);
+    p.stroke(209, 165, 86);
     p.bezier(CX + 2, CY + 5, CX - 10, CY + 40, CX - 16, CY + 60, CX + 8, CY + 64);
 
     // mouth: several lines that never quite agree
     for (let k = 0; k < 5; k++) {
-      p.stroke(255, 179, 212, 90);
+      p.stroke(247, 228, 187, 90);
       p.strokeWeight(1.2);
       p.beginShape();
       for (let x = -44; x <= 44; x += 4) {

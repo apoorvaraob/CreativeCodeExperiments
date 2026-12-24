@@ -5,11 +5,11 @@
 
 let genuary_day08 = function(p) {
   const LAYERS = [
-    { speed: 0.3, color: [52, 26, 46], minH: 120, maxH: 260, minW: 40, maxW: 90, windowAlpha: 70, base: 470 },
-    { speed: 0.7, color: [36, 18, 32], minH: 160, maxH: 340, minW: 50, maxW: 110, windowAlpha: 140, base: 530 },
-    { speed: 1.4, color: [20, 10, 18], minH: 200, maxH: 420, minW: 70, maxW: 140, windowAlpha: 230, base: 600 },
+    { speed: 0.3, color: [49, 41, 29], minH: 120, maxH: 260, minW: 40, maxW: 90, windowAlpha: 70, base: 470 },
+    { speed: 0.7, color: [25, 22, 18], minH: 160, maxH: 340, minW: 50, maxW: 110, windowAlpha: 140, base: 530 },
+    { speed: 1.4, color: [14, 12, 10], minH: 200, maxH: 420, minW: 70, maxW: 140, windowAlpha: 230, base: 600 },
   ];
-  const WINDOW_COLORS = [[255, 190, 210], [255, 214, 170]];
+  const WINDOW_COLORS = [[248, 232, 197], [255, 214, 170]];
   let sky;
   let stars = [];
 
@@ -57,7 +57,7 @@ let genuary_day08 = function(p) {
       p.line(ax, top, ax, top - 26);
       p.noStroke();
       if ((Math.floor(p.frameCount / 20 + b.seed) % 3) === 0) {
-        p.fill(255, 80, 140, L.windowAlpha);
+        p.fill(236, 189, 99, L.windowAlpha);
         p.circle(ax, top - 27, 5);
       }
     }
@@ -72,8 +72,8 @@ let genuary_day08 = function(p) {
   p.setup = function() {
     p.createCanvas(800, 600);
     sky = p.createGraphics(800, 600);
-    const topCol = p.color(18, 11, 20);
-    const horizon = p.color(110, 36, 72);
+    const topCol = p.color(13, 10, 26);
+    const horizon = p.color(118, 84, 70);
     for (let y = 0; y < 600; y++) {
       sky.stroke(p.lerpColor(topCol, horizon, Math.pow(y / 600, 1.6)));
       sky.line(0, y, 800, y);
@@ -97,14 +97,14 @@ let genuary_day08 = function(p) {
 
     p.noStroke();
     for (const [x, y, ph] of stars) {
-      p.fill(255, 230, 240, 90 + 90 * Math.sin(p.frameCount * 0.05 + ph));
+      p.fill(252, 246, 233, 90 + 90 * Math.sin(p.frameCount * 0.05 + ph));
       p.circle(x, y, 2);
     }
     for (let k = 0; k < 5; k++) {
-      p.fill(255, 210, 225, 12);
+      p.fill(250, 239, 215, 12);
       p.circle(620, 120, 80 + k * 26);
     }
-    p.fill(255, 226, 236);
+    p.fill(252, 245, 229);
     p.circle(620, 120, 70);
 
     LAYERS.forEach((L, li) => {
@@ -119,7 +119,7 @@ let genuary_day08 = function(p) {
       for (const b of L.items) drawBuilding(L, b);
       if (li < LAYERS.length - 1) {
         p.noStroke();
-        p.fill(110, 36, 72, 35);
+        p.fill(102, 79, 44, 35);
         p.rect(0, 300, p.width, 300);
       }
     });

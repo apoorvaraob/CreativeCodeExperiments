@@ -4,7 +4,7 @@
 // cell holds one small mark chosen by a hash of its position.
 
 let genuary_day26 = function(p) {
-  const PALETTE = [[74, 14, 38], [163, 33, 86], [226, 69, 123], [255, 140, 184], [255, 198, 222]];
+  const PALETTE = [[67, 48, 21], [149, 110, 47], [209, 165, 86], [242, 213, 153], [249, 235, 204]];
 
   p.setup = function() {
     p.createCanvas(800, 600);
@@ -37,7 +37,7 @@ let genuary_day26 = function(p) {
   function cell(x, y, w, h, depth, t) {
     const n = p.noise(x * 0.004 + depth * 10, y * 0.004, t);
     p.noFill();
-    p.stroke(255, 179, 212, 50 + depth * 25);
+    p.stroke(247, 228, 187, 50 + depth * 25);
     p.strokeWeight(1);
     p.rect(x, y, w, h);
     if (depth < 4 && w > 24 && n > 0.4 + depth * 0.05) {
@@ -51,7 +51,7 @@ let genuary_day26 = function(p) {
   }
 
   p.draw = function() {
-    p.background('#170f18');
+    p.background('#12100d');
     const t = p.frameCount * 0.004;
     for (let i = 0; i < 4; i++) {
       for (let j = 0; j < 3; j++) cell(i * 200, j * 200, 200, 200, 0, t);

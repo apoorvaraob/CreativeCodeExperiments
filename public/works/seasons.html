@@ -11,6 +11,7 @@
     />
     <link rel="stylesheet" href="../stylesheets/style.css" />
     <script src="https://cdn.jsdelivr.net/npm/p5@1.1.9/lib/p5.js"></script>
+    <script src="../javascripts/mount-sketch.js"></script>
     <script src="../javascripts/seasons.js"></script>
   </head>
   <body>
@@ -35,10 +36,10 @@
       </p>
       <p class="piece-desc">
         Around this still life the rest of the collection is set in motion. The single unbroken line of
-        the harmonograph circles the tree like a comet's tail, soft noise-clouds drift across the
-        backdrop, and small motes fall, rise or hang in the air according to the time of year. Every
-        eighteen seconds the palette turns, from the blush and new green of spring to the corals and
-        teals of summer, the amber and rust of autumn, and the pale blues of winter, so that no two
+        the harmonograph circles the tree like a comet's tail, soft noise-clouds drift through
+        stage haze and slanting beams of light, and small motes fall, rise or hang in the air according to the time of year. Every
+        eighteen seconds the palette turns, from the warm ivory of spring to the gold and ochre of
+        summer, the rust and bronze of autumn, and the raw concrete and violet of winter, so that no two
         visits find the work in quite the same state.
       </p>
       <p class="piece-desc">
@@ -58,7 +59,7 @@
     </footer>
 
     <script>
-      new p5(seasons_sketch, 'seasons');
+      mountSketch(seasons_sketch, 'seasons');
     </script>
   </body>
 </html>

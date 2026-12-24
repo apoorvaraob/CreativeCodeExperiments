@@ -11,6 +11,7 @@
     />
     <link rel="stylesheet" href="../stylesheets/style.css" />
     <script src="https://cdn.jsdelivr.net/npm/p5@1.1.9/lib/p5.js"></script>
+    <script src="../javascripts/mount-sketch.js"></script>
     <script src="../javascripts/genuary/day-15.js"></script>
   </head>
   <body>
@@ -28,7 +29,7 @@
       <p class="piece-medium">p5.js, real-time generative animation, 800 × 600 px</p>
       <div class="canvas-frame"><div class="canvas-frame-inner" id="day-15"></div></div>
       <p class="piece-desc">
-        Nothing in this work is drawn except shadows. A slowly turning cube and three orbiting spheres float above a lit floor, and we see them only by the light they block.
+        Nothing in this work is drawn except shadows. A slowly turning cube and three orbiting spheres float above a floor of polished concrete, and we see them only by the light they block. The floor itself is generated once from layers of noise: cloudy trowel marks, fine grain, flecks of aggregate and saw-cut joints, lit by a warm lamp that wanders overhead.
       </p>
       <p class="piece-desc">
         Each shadow is found by casting the corners of the hidden forms away from a moving light and onto the ground. It is drawn several times from slightly different light positions, which softens the edges into a penumbra. As the cube drifts closer to the floor, its shadow shrinks and sharpens, and from that alone the eye builds a solid object.
@@ -45,7 +46,7 @@
     </footer>
 
     <script>
-      new p5(genuary_day15, 'day-15');
+      mountSketch(genuary_day15, 'day-15');
     </script>
   </body>
 </html>
