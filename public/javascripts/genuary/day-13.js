@@ -5,8 +5,9 @@
 // distance fields, and each pixel is found by ray marching. Every form is cut
 // into horizontal bands, and each band carries its own pattern (checkers,
 // halftone gradients, stepped zigzags, a mesh, stripes or a line of type)
-// that slides around the form at its own speed. The eyes are rose curves,
-// the motif of this collection, glowing gold.
+// that slides around the form at its own speed. The hair, a medium-length
+// layered cut with face-framing pieces, is glossy black with gold strands.
+// The eyes are rose curves, the motif of this collection, glowing gold.
 
 let genuary_day13 = function(p) {
   const VERT = `
@@ -39,6 +40,12 @@ float cap(vec3 q, vec3 a, vec3 b, float r) {
   float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
   return length(pa - ba * h) - r;
 }
+// a capsule that tapers from radius r0 at a to r1 at b, for hair pieces that end in a point
+float capT(vec3 q, vec3 a, vec3 b, float r0, float r1) {
+  vec3 pa = q - a, ba = b - a;
+  float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
+  return length(pa - ba * h) - mix(r0, r1, h);
+}
 mat3 rotY(float a) { float c = cos(a), s = sin(a); return mat3(c, 0.0, -s, 0.0, 1.0, 0.0, s, 0.0, c); }
 mat3 rotX(float a) { float c = cos(a), s = sin(a); return mat3(1.0, 0.0, 0.0, 0.0, c, s, 0.0, -s, c); }
 float hash(float n) { return fract(sin(n * 91.345) * 47453.5453); }
@@ -69,6 +76,34 @@ float head(vec3 q) {
   return d;
 }
 
+// hair: a medium-length layered cut with face-framing pieces. A rounded cap
+// over the skull flows into a curtain that flares a little toward its ends;
+// the ends are cut in steps (the layers), shorter toward the face; the face
+// is cleared by a soft hairline; two long pieces on each side frame the face.
+float hair(vec3 q) {
+  vec3 m = vec3(abs(q.x), q.yz);
+  float ang = atan(q.x, q.z + 0.12);               // 0 at the front, +-pi at the back
+  float d = ell(q - vec3(0.0, 0.24, -0.1), vec3(0.84, 0.9, 0.97));
+  // falls in toward the neck, then flicks out a little at the ends
+  float flare = -0.07 * smoothstep(0.0, -0.7, q.y) + 0.13 * smoothstep(-0.85, -1.3, q.y);
+  vec2 c2 = vec2(q.x, q.z + 0.12) / vec2(0.84 + flare, 0.92 + flare);
+  float curt = (length(c2) - 1.0) * 0.84;
+  curt = abs(curt + 0.065) - 0.065;
+  curt = max(curt, q.y - 0.3);
+  d = smin(d, curt, 0.15);
+  float layer = floor(fract(abs(ang) * 2.2 + 0.2) * 3.0) / 3.0;
+  float bottom = mix(-0.95, -1.34, smoothstep(0.9, 2.8, abs(ang))) + 0.16 * layer;
+  d = smax(d, bottom - q.y, 0.04);
+  d = smax(d, -ell(q - vec3(0.0, -0.35, 0.95), vec3(0.64, 0.98, 0.8)), 0.06);   // face and hairline
+  float fp = capT(m, vec3(0.63, 0.52, 0.3), vec3(0.6, -0.36, 0.42), 0.08, 0.012);      // cheekbone-length piece
+  fp = min(fp, capT(m, vec3(0.68, 0.44, 0.17), vec3(0.64, -0.82, 0.3), 0.085, 0.012)); // jaw-length piece
+  fp = min(fp, capT(m, vec3(0.72, 0.3, 0.05), vec3(0.76, -1.1, 0.12), 0.09, 0.015));   // collarbone-length piece
+  d = smin(d, fp, 0.1);
+  d -= 0.012 * smoothstep(0.15, 0.0, abs(q.x)) * step(0.4, q.y) * step(0.0, q.z); // centre parting
+  d += 0.004 * sin(ang * 37.0 + 1.3 * sin(q.y * 2.0)) + 0.003 * sin(ang * 83.0 + q.y * 5.0); // strands
+  return d;
+}
+
 // the spheres: centre (drifting) and radius
 vec4 sphere(int i) {
   float t = uTime * 0.25;
@@ -90,8 +125,13 @@ vec2 map(vec3 pw) {
   vec2 res = vec2(1e5, -1.0);
   vec3 hc = pw - vec3(0.0, -0.4, 0.0);
   float bound = length(hc * vec3(1.0, 0.7, 1.0)) - 1.75;
-  float dh = bound > 0.3 ? bound : head(rotY(uYaw) * pw);
+  vec3 hq = rotY(uYaw) * pw;
+  float dh = bound > 0.3 ? bound : head(hq);
   res = vec2(dh, 0.0);
+  if (bound < 0.3) {
+    float dhair = hair(hq);
+    if (dhair < res.x) res = vec2(dhair, 8.0);
+  }
   for (int i = 0; i < 7; i++) {
     vec4 s = sphere(i);
     float d = length(pw - s.xyz) - s.w;
@@ -209,7 +249,17 @@ void main() {
     bool eye = false;
     float rose = 0.0;
 
-    if (id < 0.5) {
+    bool isHair = id > 7.5;
+    if (isHair) {
+      // glossy black, with fine gold lines following the strands
+      vec3 q = rotY(uYaw) * pw;
+      float ang = atan(q.x, q.z + 0.12);
+      float sl = ang * 18.0 / 3.14159 + 0.25 * sin(q.y * 4.0 + ang * 2.0);
+      float x = abs(fract(sl) - 0.5);
+      float w = fwidth(sl);
+      float line = smoothstep(0.06 + w, 0.06 - w * 0.5, x) * smoothstep(-1.35, -0.6, q.y) * step(0.45, hash(floor(sl) + 3.0));
+      base = mix(vec3(0.05, 0.04, 0.06), vec3(0.9, 0.64, 0.24), line * 0.8);
+    } else if (id < 0.5) {
       // the bust: bands by height in its own frame
       vec3 q = rotY(uYaw) * pw;
       float bh = 0.21;
@@ -255,9 +305,14 @@ void main() {
 
     vec3 alb = pow(base, vec3(2.2));
     if (eye) alb = vec3(0.01);
+    if (isHair) {
+      // a long soft sheen across the hair, and a violet edge light
+      spec = pow(max(dot(n, H), 0.0), 18.0) * sh * 1.6;
+      rim *= 2.5;
+    }
     vec3 c = alb * (0.32 + 0.95 * diff) * mix(0.55, 1.0, occ);
     c += vec3(1.0, 0.95, 0.85) * spec * 0.22;
-    c += vec3(0.9, 0.7, 0.45) * rim * 0.12 * occ;
+    c += (isHair ? vec3(0.5, 0.38, 0.95) * 0.6 : vec3(0.9, 0.7, 0.45)) * rim * 0.12 * occ;
     if (eye) c += rose * vec3(1.0, 0.75, 0.35) * 1.8;
     // a touch of depth haze for the far spheres
     c = mix(c, vec3(0.02, 0.016, 0.012), smoothstep(6.0, 9.5, t) * 0.5);
