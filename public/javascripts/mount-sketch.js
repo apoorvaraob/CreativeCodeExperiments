@@ -43,10 +43,13 @@ function addBloom(instance, strength) {
 // Per-piece bloom strength, by sketch name. Pieces on light paper get none;
 // pieces that already light themselves in a shader get a little.
 const BLOOM = {
+  genuary_day08: 0,
   genuary_day12: 0.2,
+  genuary_day16: 0.12,
   genuary_day13: 0.12,
   genuary_day21: 0,
   genuary_day22: 0,
+  genuary_day26: 0,
   genuary_day31: 0.35,
   perlin_sketch: 0.35,
 };
