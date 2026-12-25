@@ -6,7 +6,7 @@
 // into horizontal bands, and each band carries its own pattern (checkers,
 // halftone gradients, stepped zigzags, a mesh, stripes or a line of type)
 // that slides around the form at its own speed. The hair is a full bob
-// with a deep side part and a swept fringe, in platinum blonde.
+// with a deep side part and a swept fringe, in glossy black.
 // The eyes are rose curves, the motif of this collection, glowing gold.
 
 let genuary_day13 = function(p) {
@@ -76,7 +76,7 @@ float head(vec3 q) {
   return d;
 }
 
-// hair: a full bob, chin to jaw length, with a deep side part. A big rounded
+// hair: a full bob, to the shoulder, with a deep side part. A big rounded
 // crown lifts at the parting; the hair swells over the cheeks and then turns
 // under at the ends, which are bevelled round; a heavy sweep of fringe runs
 // from the parting across the forehead and down past the opposite temple.
@@ -86,21 +86,21 @@ float hair(vec3 q) {
   // crown, fuller and lifted on the parting side
   float d = ell(q - vec3(0.04, 0.3, -0.1), vec3(0.88, 0.94, 0.99));
   // the fall: swells over the cheeks, then turns under toward the jaw
-  float flare = 0.1 * smoothstep(0.35, -0.25, q.y) - 0.17 * smoothstep(-0.38, -0.8, q.y);
+  float flare = 0.1 * smoothstep(0.35, -0.35, q.y) - 0.15 * smoothstep(-0.75, -1.18, q.y);
   vec2 c2 = vec2(q.x, q.z + 0.1) / vec2(0.86 + flare, 0.94 + flare);
   float curt = (length(c2) - 1.0) * 0.86;
   curt = abs(curt + 0.09) - 0.09;
   curt = max(curt, q.y - 0.35);
   d = smin(d, curt, 0.18);
   // an A-line: a touch longer toward the face than at the nape
-  float bottom = mix(-0.8, -0.68, smoothstep(0.8, 2.8, abs(ang)));
+  float bottom = mix(-1.2, -1.08, smoothstep(0.8, 2.8, abs(ang)));
   d = smax(d, bottom - q.y, 0.12);                 // big round bevel at the ends
   // clear the face, with the hairline higher on the parting side
   d = smax(d, -ell(q - vec3(0.12, -0.26, 0.98), vec3(0.62, 1.12, 0.82)), 0.07);
   // the sweep of fringe, from the parting across the brow to the far cheek
   float fr = capT(q, vec3(PART, 0.84, 0.56), vec3(-0.12, 0.58, 0.76), 0.13, 0.12);
   fr = smin(fr, capT(q, vec3(-0.12, 0.58, 0.76), vec3(-0.56, 0.3, 0.66), 0.12, 0.1), 0.06);
-  fr = smin(fr, capT(q, vec3(-0.56, 0.3, 0.66), vec3(-0.68, -0.4, 0.42), 0.1, 0.03), 0.08);
+  fr = smin(fr, capT(q, vec3(-0.56, 0.3, 0.66), vec3(-0.7, -0.6, 0.4), 0.1, 0.03), 0.08);
   d = smin(d, fr, 0.1);
   // the parting line
   d += 0.025 * smoothstep(0.035, 0.0, abs(q.x - PART)) * smoothstep(0.55, 0.75, q.y) * step(-0.3, q.z);
@@ -257,16 +257,15 @@ void main() {
 
     bool isHair = id > 7.5;
     if (isHair) {
-      // platinum blonde, darker at the roots, with streaks of gold and cream
+      // glossy black, with faint lighter streaks following the strands
       vec3 q = rotY(uYaw) * pw;
       float fl = atan(q.x - PART, q.y - 1.1);
       float streak = sin(fl * 90.0 + sin(q.y * 4.0) * 1.2) * 0.5 + 0.5;
       streak = streak * 0.35 + 0.65 * (sin(fl * 23.0 + 1.3 + sin(q.y * 2.0)) * 0.5 + 0.5);
-      vec3 platinum = vec3(0.95, 0.89, 0.74), honey = vec3(0.86, 0.7, 0.45);
-      base = mix(honey, platinum, smoothstep(0.2, 0.85, streak));
+      base = mix(vec3(0.025, 0.022, 0.03), vec3(0.11, 0.095, 0.12), smoothstep(0.2, 0.85, streak));
       float root = smoothstep(0.22, 0.0, length(vec2(q.x - PART, q.y - 0.95)) - 0.1) * 0.6
                  + smoothstep(0.85, 1.15, q.y) * 0.3;
-      base = mix(base, vec3(0.45, 0.33, 0.2), root);
+      base *= 1.0 - 0.3 * root;
     } else if (id < 0.5) {
       // the bust: bands by height in its own frame
       vec3 q = rotY(uYaw) * pw;
@@ -315,12 +314,12 @@ void main() {
     if (eye) alb = vec3(0.01);
     if (isHair) {
       // a long soft sheen across the hair, and a warm edge light
-      spec = pow(max(dot(n, H), 0.0), 16.0) * sh * 1.3;
-      rim *= 1.5;
+      spec = pow(max(dot(n, H), 0.0), 30.0) * sh * 1.4;
+      rim *= 0.8;
     }
     vec3 c = alb * (0.32 + 0.95 * diff) * mix(0.55, 1.0, occ);
     c += vec3(1.0, 0.95, 0.85) * spec * 0.22;
-    c += vec3(0.9, 0.7, 0.45) * rim * 0.12 * occ;
+    c += (isHair ? vec3(0.55, 0.5, 0.75) : vec3(0.9, 0.7, 0.45)) * rim * 0.12 * occ;
     if (eye) c += rose * vec3(1.0, 0.75, 0.35) * 1.8;
     // a touch of depth haze for the far spheres
     c = mix(c, vec3(0.02, 0.016, 0.012), smoothstep(6.0, 9.5, t) * 0.5);
