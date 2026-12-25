@@ -1,8 +1,10 @@
 // Genuary Day 31: "GLSL day (shaders)"
 // Everything here is computed per pixel on the GPU by a fragment shader:
-// a sheet of silk drifts in deep water. Its folds are a height field of
-// travelling waves bent by warped fractal noise, so slow currents roll
-// through it; its edges ripple. Light from the surface falls in shafts,
+// a silk saree drifts in deep water: a crimson body scattered with gold
+// paisley butis, green borders woven with zari temple triangles and dots,
+// and a richly worked pallu. Its folds are a height field of travelling
+// waves bent by warped fractal noise, so slow currents roll through it.
+// The zari is shaded as metal thread, dark until it catches the light. Light from the surface falls in shafts,
 // throws dancing caustics across the cloth, glows through the thin fabric,
 // and catches specks drifting in the water.
 
@@ -57,6 +59,91 @@ float H(vec2 q, float t) {
   return a * 0.7 + b * 0.32 + c * 0.08;
 }
 
+// ---- the saree's weave --------------------------------------------------
+const float LX = 1.25;   // half length of the visible stretch of saree
+const float LY = 0.3;    // half width
+const float AA = 0.0035; // edge softness, about a pixel
+
+vec2 rot2(vec2 v, float a) { float c = cos(a), s = sin(a); return vec2(c * v.x - s * v.y, s * v.x + c * v.y); }
+float band(float x, float c, float w) { return smoothstep(w + AA, w - AA, abs(x - c)); }
+
+// a paisley (mankolam): a teardrop whose tip curls round
+float paisley(vec2 p) {
+  float r = length(p);
+  float a = atan(p.y, p.x) + 1.6 * r;
+  float rr = 0.38 + 0.55 * pow(0.5 + 0.5 * cos(a - 0.5), 7.0);
+  return r - rr;
+}
+
+// returns the silk colour in rgb and how much gold zari covers the point in a
+vec4 saree(vec2 pp) {
+  vec3 CRIMSON = vec3(0.46, 0.015, 0.06);
+  vec3 GREEN = vec3(0.012, 0.2, 0.1);
+  float nx = pp.x / LX;
+  float ay = abs(pp.y) / LY;               // 0 at the middle, 1 at the selvedge
+  vec3 base = CRIMSON;
+  float z = 0.0;
+
+  if (ay > 0.68) {
+    // the border: green silk with zari lines, temple triangles and a row of dots
+    base = GREEN;
+    float b = (abs(pp.y) - 0.68 * LY) / (0.32 * LY);   // 0..1 across the border
+    float bw = 0.32 * LY;
+    z = max(z, band(b * bw, 0.03 * bw, 0.018 * bw + 0.0015));
+    z = max(z, band(b * bw, 0.95 * bw, 0.035 * bw));
+    float P = 0.05;
+    float tri = abs(fract(pp.x / P) - 0.5) * 2.0;
+    float tb = (b - 0.1) / 0.42;
+    if (tb > 0.0 && tb < 1.0) z = max(z, smoothstep(tri - 0.06, tri + 0.06, tb));
+    vec2 dg = vec2((fract(pp.x / 0.025) - 0.5) * 0.025, (b - 0.73) * bw);
+    z = max(z, smoothstep(0.0055 + AA, 0.0055 - AA, length(dg)));
+    z = max(z, band(b * bw, 0.6 * bw, 0.01 * bw + 0.001));
+    z = max(z, band(b * bw, 0.86 * bw, 0.01 * bw + 0.001));
+  } else if (nx > 0.5) {
+    // the pallu: bands of zari, a row of large paisleys, then a gold field
+    float px = pp.x - 0.5 * LX;
+    float y = pp.y;
+    if (px < 0.035) z = 1.0 - band(px, 0.0175, 0.004);                 // a heavy band with a red line
+    else if (px < 0.2) {
+      vec2 c = vec2(px - 0.115, mod(y + 0.06, 0.12) - 0.06);
+      float d = paisley(rot2(c * 14.0, 1.2));
+      z = smoothstep(AA * 14.0, -AA * 14.0, d) * (1.0 - smoothstep(AA * 14.0, -AA * 14.0, d + 0.12))
+        + smoothstep(AA * 14.0, -AA * 14.0, d + 0.2);
+      z = max(z, band(px, 0.04, 0.003));
+      z = max(z, band(px, 0.195, 0.003));
+    } else if (px < 0.26) {
+      z = band(fract(px * 90.0), 0.5, 0.22);                          // fine stripes
+    } else {
+      // a field of gold with small red butis
+      z = 1.0;
+      vec2 g = vec2(px, y) / 0.045;
+      g.x += mod(floor(g.y), 2.0) * 0.5;
+      vec2 f = (fract(g) - 0.5) * 0.045;
+      float d = paisley(rot2(f * 40.0, 0.4));
+      z -= smoothstep(AA * 40.0, -AA * 40.0, d) * 0.95;
+    }
+  } else {
+    // the body: crimson with scattered gold paisley butis and tiny dots
+    vec2 g = pp / 0.085;
+    g.x += mod(floor(g.y), 2.0) * 0.5;
+    vec2 f = (fract(g) - 0.5) * 0.085;
+    float flip = mod(floor(g.x) + floor(g.y), 2.0) > 0.5 ? 1.0 : -1.0;
+    float k = AA * 30.0;
+    vec2 pq = rot2(vec2(f.x * flip, f.y) * 30.0, 0.5);
+    float d = paisley(pq);
+    // an outlined paisley, a smaller one inside it and a seed at its heart
+    z = smoothstep(k, -k, abs(d) - 0.07);
+    z = max(z, smoothstep(k, -k, abs(paisley(pq * 1.9 + vec2(0.12, 0.05))) - 0.12));
+    z = max(z, smoothstep(k, -k, length(pq + vec2(0.06, 0.0)) - 0.09));
+    // between them, a small four-petalled flower
+    vec2 f2 = (fract(g + 0.5) - 0.5) * 0.085;
+    float fr = length(f2), fa = atan(f2.y, f2.x);
+    float petal = 0.009 * (0.55 + 0.45 * abs(cos(2.0 * fa)));
+    z = max(z, smoothstep(petal + AA, petal - AA, fr) * (1.0 - smoothstep(0.0022 + AA, 0.0022 - AA, fr)));
+  }
+  return vec4(base, clamp(z, 0.0, 1.0));
+}
+
 mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
 vec3 aces(vec3 x) { return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }
 
@@ -81,15 +168,15 @@ void main() {
   water += vec3(0.3, 0.55, 0.52) * surf * (0.3 + 0.7 * caustic(vec2(uv.x * 5.0, uv.y * 14.0) + 20.0, t * 0.5));
 
   // ---- the cloth --------------------------------------------------------
-  vec2 c0 = vec2(0.06 * sin(t * 0.11), 0.03 * sin(t * 0.09) - 0.03);
+  vec2 c0 = vec2(-0.55 + 0.05 * sin(t * 0.11), 0.03 * sin(t * 0.09) - 0.03);
   vec2 q = rot(0.18 * sin(t * 0.07) - 0.22) * (uv - c0);
   float h = H(q * 3.0, t * 0.5);
   vec2 qd = q + vec2(h * 0.012, h * 0.018);            // the folds shift the outline a little
   // a long sheet with soft corners whose hems ripple in the current
-  float shape = pow(pow(abs(qd.x / 0.78), 4.0) + pow(abs(qd.y / 0.29), 4.0), 0.25);
-  shape += 0.07 * sin(qd.x * 9.0 - t * 1.1 + sign(qd.y) * 1.3) * smoothstep(0.1, 0.29, abs(qd.y));
-  shape += 0.05 * sin(qd.y * 11.0 + t * 0.9) * smoothstep(0.4, 0.78, abs(qd.x));
-  shape += 0.05 * (fbm(qd * 2.0 + vec2(t * 0.1, 0.0)) - 0.5);
+  float shape = pow(pow(abs(qd.x / LX), 6.0) + pow(abs(qd.y / LY), 6.0), 1.0 / 6.0);
+  shape += 0.05 * sin(qd.x * 7.0 - t * 1.1 + sign(qd.y) * 1.3) * smoothstep(0.1, 0.3, abs(qd.y));
+  shape += 0.03 * sin(qd.y * 11.0 + t * 0.9) * smoothstep(0.8, 1.25, abs(qd.x));
+  shape += 0.02 * (fbm(qd * 2.0 + vec2(t * 0.1, 0.0)) - 0.5);
   float mask = smoothstep(1.0 + 0.012, 1.0 - 0.012, shape);
 
   float e = 0.004;
@@ -105,18 +192,25 @@ void main() {
   float through = (1.0 - diff) * 0.5;                   // light glowing through the thin silk
   float caus = caustic(q * 11.0 + N.xy * 1.2 - 250.0, t * 0.55) * clamp(N.y * 0.8 + 0.6, 0.0, 1.0);
 
-  vec3 silk = vec3(0.86, 0.78, 0.6);
-  vec3 cloth = silk * (0.05 + 0.75 * pow(diff, 2.0));
-  cloth += silk * caus * 0.6;
-  cloth += vec3(0.75, 0.85, 0.8) * sheen * 0.35;
-  cloth += vec3(0.9, 0.8, 0.55) * through * 0.18 * smoothstep(0.6, -0.4, depth);
-  cloth += vec3(0.9, 1.0, 0.95) * spec * 0.7;
+  // the weave rides on the folds, so the pattern bends with the cloth
+  vec4 pat = saree(qd + N.xy * 0.004);
+  vec3 base = pat.rgb;
+  float z = pat.a;
+  vec3 GOLD = vec3(1.0, 0.72, 0.28);
+  // shot silk: the crimson flushes toward magenta where the cloth turns away
+  vec3 silk = mix(base, base * vec3(1.3, 0.6, 2.2) + vec3(0.03, 0.0, 0.04), sheen * 0.8);
+  vec3 silkCol = silk * (0.1 + 0.95 * pow(diff, 1.5)) + silk * caus * 0.8 + vec3(1.0, 0.85, 0.8) * spec * 0.35;
+  silkCol += base * through * 0.25 * smoothstep(0.6, -0.4, depth);
+  // zari: metal thread, dark until it catches the light, then blazing
+  float glint = pow(max(dot(reflect(-L, N), V), 0.0), 18.0);
+  vec3 zariCol = GOLD * (0.06 + 0.5 * pow(diff, 2.0)) + GOLD * glint * 1.6 + GOLD * spec * 2.0 + GOLD * caus * 1.4;
+  vec3 cloth = mix(silkCol, zariCol, z);
   // a bright line where the hem turns toward the light
   float hem = mask * (1.0 - mask) * 4.0;
-  cloth += silk * hem * 0.35;
+  cloth += GOLD * hem * 0.3;
   // the water tints what it surrounds, more toward the depths
-  cloth = mix(cloth * vec3(0.82, 0.95, 0.95), water, 0.12 + 0.35 * smoothstep(0.2, 1.0, depth));
-  float opacity = 0.58 + 0.35 * min(1.0, (1.0 - N.z) * 4.0);
+  cloth = mix(cloth * vec3(0.9, 0.97, 0.97), water, 0.06 + 0.3 * smoothstep(0.2, 1.0, depth));
+  float opacity = 0.86 + 0.12 * min(1.0, (1.0 - N.z) * 4.0);
 
   vec3 col = mix(water, cloth, mask * clamp(opacity, 0.0, 0.95));
 
